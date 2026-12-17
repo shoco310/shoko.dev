@@ -1,7 +1,6 @@
 import { routeHref, type Route } from '../router'
 import { issuesEnabled, voiceEnabled, volunteerEnabled } from './features'
 import { policies } from './policy'
-import { associationFormUrl, lineUrl } from './social'
 
 export type NavLink = {
   label: string
@@ -38,7 +37,7 @@ export const activityMenu: NavLink[] = [
   { label: 'イベント・活動予定', href: routeHref({ name: 'events' }), match: ['events', 'event'] },
 ]
 
-/** Header order: ホーム｜私について｜V2MOM・政策｜活動｜市民の声 */
+/** Header order: ホーム｜私について｜V2MOM・政策｜活動｜市民の声, then the 参加する・応援する buttons */
 export const mainNav: NavItem[] = [
   { label: 'ホーム', href: routeHref({ name: 'home', anchor: null }), match: ['home'] },
   { label: '私について', href: routeHref({ name: 'profile' }), match: ['profile'] },
@@ -62,42 +61,23 @@ export const mainNav: NavItem[] = [
   },
 ]
 
-export type ParticipateOption = { label: string; description: string; href: string; external?: boolean }
+export type ParticipateOption = { label: string; href: string; match: Route['name'][] }
 
-/** Choices behind the header's 「参加する」 button. */
+/**
+ * Three ways to take part (2026-12-17): 声を届ける (#/voice), 活動に参加する
+ * (#/join, volunteering) and 活動を応援する (#/support: association, donation,
+ * SNS). Used by the footer; the header shows 参加する and 応援する as buttons.
+ */
 export const participateOptions: ParticipateOption[] = [
-  ...(voiceEnabled
-    ? [
-        {
-          label: '市民の声を届ける',
-          description: '困りごとやご意見を送る。どなたでも、内容は公開されません。',
-          href: routeHref({ name: 'voice' }),
-        },
-      ]
-    : []),
-  ...(volunteerEnabled
-    ? [
-        {
-          label: '後援会・ボランティアとして参加する',
-          description: '活動のお手伝いをする（さとうしょうこ後援会）。',
-          href: routeHref({ name: 'join' }),
-        },
-      ]
-    : [
-        {
-          label: '後援会に入会する',
-          description: 'さとうしょうこ後援会の入会フォーム（外部サイト）。',
-          href: associationFormUrl,
-          external: true,
-        },
-      ]),
+  ...(voiceEnabled ? [{ label: '自分の声を届ける', href: routeHref({ name: 'voice' }), match: ['voice'] as Route['name'][] }] : []),
+  ...(volunteerEnabled ? [{ label: '活動に参加する', href: routeHref({ name: 'join' }), match: ['join'] as Route['name'][] }] : []),
+  { label: '活動を応援する', href: routeHref({ name: 'support' }), match: ['support'] },
 ]
 
-export const lineOption: ParticipateOption = {
-  label: 'LINE公式で活動のお知らせを受け取る',
-  description: '',
-  href: lineUrl,
-  external: true,
+/** Header buttons: 参加する (outline) and 応援する (filled). */
+export const headerActions = {
+  join: volunteerEnabled ? { label: '参加する', href: routeHref({ name: 'join' }), match: ['join'] as Route['name'][] } : null,
+  support: { label: '応援する', href: routeHref({ name: 'support' }), match: ['support'] as Route['name'][] },
 }
 
 export function isCurrent(link: Pick<NavLink, 'match'>, route: Route): boolean {

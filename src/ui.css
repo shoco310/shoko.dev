@@ -383,8 +383,7 @@
 .site-nav__dropdown {
   position: relative;
 }
-.site-nav__panel,
-.participate-menu__panel {
+.site-nav__panel {
   position: absolute;
   top: calc(100% + 8px);
   z-index: 110;
@@ -400,8 +399,7 @@
   left: 50%;
   transform: translateX(-50%);
 }
-.site-nav__panel[hidden],
-.participate-menu__panel[hidden] {
+.site-nav__panel[hidden] {
   display: none;
 }
 .site-nav__panel ul {
@@ -432,69 +430,39 @@
   color: var(--pink-dark);
   background: var(--pink-pale);
 }
-.site-header .site-nav__panel :focus-visible,
-.site-header .participate-menu__panel :focus-visible {
+.site-header .site-nav__panel :focus-visible {
   outline-color: var(--pink-dark);
   box-shadow: 0 0 0 4px var(--white);
 }
 
-/* 参加する */
-.participate-menu {
-  position: relative;
-}
-.participate-menu__button {
+/* 参加する (outline) and 応援する (filled). The fill uses --pink-dark, like
+   every primary button, so white text keeps AA contrast (5.9:1); the outline
+   is the brand pink on the dark header with white text. */
+.header-cta {
+  flex-shrink: 0;
   min-height: 40px;
   padding: 8px 18px;
-  gap: 6px;
   font-size: 0.9375rem;
+  white-space: nowrap;
 }
-.participate-menu__panel {
-  right: 0;
-  width: min(360px, calc(100vw - 32px));
+.header-cta--outline {
+  background: transparent;
+  border-color: var(--pink);
+  color: var(--white);
 }
-.participate-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.header-cta--outline:hover,
+.header-cta--outline[aria-current="page"] {
+  background: rgba(232, 62, 140, 0.18);
 }
-.participate-list__option {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px;
-  border-radius: 6px;
+.header-cta--fill {
+  background: var(--pink-dark);
+  border-color: var(--pink-dark);
+  color: var(--white);
 }
-.participate-list__option:hover {
-  background: var(--pink-pale);
-}
-.participate-list__label {
-  font-weight: 700;
-  color: var(--pink-dark);
-}
-.participate-list__desc {
-  font-size: var(--fs-sm);
-  color: var(--gray);
-  line-height: 1.6;
-}
-.participate-list__line {
-  margin-top: 4px;
-  padding-top: 4px;
-  border-top: 1px solid var(--line-soft);
-}
-.participate-list__line a {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: var(--tap);
-  padding: 8px 14px;
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  color: var(--gray);
-  border-radius: 6px;
-}
-.participate-list__line a:hover {
-  background: var(--surface);
-  color: var(--ink);
+.header-cta--fill:hover,
+.header-cta--fill[aria-current="page"] {
+  background: var(--pink-deep);
+  border-color: var(--pink-deep);
 }
 
 /* Menu button and phone menu */
@@ -601,23 +569,134 @@
   .site-header__menu {
     display: block;
   }
-  .participate-menu__button {
-    padding: 8px 16px;
-    font-size: 0.9375rem;
+  .header-cta {
+    padding: 8px 14px;
   }
-  .participate-menu__panel {
-    position: fixed;
-    top: calc(var(--header-h) + 4px);
-    right: 16px;
+}
+@media (max-width: 480px) {
+  .site-header__bar {
+    gap: 8px;
+  }
+  .site-header__logo {
+    font-size: 0.9375rem;
+    letter-spacing: 0.02em;
+  }
+  .site-header__actions {
+    gap: 6px;
+  }
+  .header-cta {
+    padding: 6px 10px;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+  }
+}
+@media (max-width: 374px) {
+  .site-header__bar {
+    padding-inline: 12px;
+  }
+  .site-header__logo {
+    gap: 6px;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+  }
+  .site-header__actions {
+    gap: 4px;
+  }
+  .header-cta {
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+  .site-header__hamburger {
+    width: 40px;
   }
 }
 
-/* ===== Join page: supporters' association block ===== */
-.join-association__btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+/* ===== 応援する (#/support) ===== */
+.support-cta {
   margin-top: var(--space-3);
+}
+.support-status {
+  margin-top: var(--space-3);
+  padding: 20px 24px;
+  border-left: 4px solid var(--pink);
+  border-radius: var(--radius-card);
+  background: var(--pink-pale);
+}
+.support-status p {
+  margin: 0;
+  line-height: 1.9;
+}
+.support-status .support-status__label {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--pink-dark);
+  color: var(--white);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.8;
+}
+.support-sns {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.page__body .support-sns__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+}
+.page__body .support-sns__link:hover {
+  border-color: var(--pink-dark);
+  color: var(--pink-dark);
+}
+.support-others {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.support-others__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 26px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-card);
+  background: var(--white);
+}
+.support-others__item p {
+  margin: 0;
+  flex: 1;
+  line-height: 1.9;
+}
+.support-others__title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.support-donation__block {
+  margin-top: var(--space-4);
+}
+.support-donation__title {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {

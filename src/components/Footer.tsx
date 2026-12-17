@@ -70,15 +70,13 @@ export default function Footer() {
           </nav>
 
           <nav aria-labelledby="footer-join">
-            <h2 id="footer-join" className="site-footer__heading">参加する</h2>
+            <h2 id="footer-join" className="site-footer__heading">参加する・応援する</h2>
             <ul>
-              {participateOptions
-                .filter(o => !o.external)
-                .map(o => (
-                  <li key={o.href}>
-                    <a href={o.href}>{o.label}</a>
-                  </li>
-                ))}
+              {participateOptions.map(o => (
+                <li key={o.href}>
+                  <a href={o.href}>{o.label}</a>
+                </li>
+              ))}
               <li>
                 <a href={associationFormUrl} {...ext}>
                   後援会に入会する（入会フォーム）

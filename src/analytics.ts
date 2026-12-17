@@ -57,3 +57,13 @@ export function initAnalytics() {
   window.addEventListener('hashchange', sync)
   sync()
 }
+
+/**
+ * Record a button or link click (e.g. the support page's CTAs). Does nothing
+ * where analytics is off (form pages) or GA has not loaded.
+ */
+export function trackClick(cta: string, page: string) {
+  const w = window as unknown as GtagWindow
+  if (!loaded || w[disableKey] || !w.gtag) return
+  w.gtag('event', 'cta_click', { cta, page })
+}

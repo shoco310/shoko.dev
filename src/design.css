@@ -1861,7 +1861,7 @@ a.profile-award:hover {
 .site-header__logo:focus-visible,
 .site-nav__link:focus-visible,
 .site-header__hamburger:focus-visible,
-.participate-menu__button:focus-visible {
+.header-cta:focus-visible {
   outline-color: var(--white);
   box-shadow: 0 0 0 4px var(--pink-dark);
 }
