@@ -17,8 +17,10 @@
 export type ActionStatus = 'existing' | 'unconfirmed'
 
 export interface PolicyInitiative {
+  /** 重点的に取り組むテーマ — wording fixed by the 2026-12-17 leaflet definition */
   title: string
-  desc: string
+  /** Earlier explanation, kept only where the theme is unchanged; none for new themes */
+  desc?: string
   status: ActionStatus
   /** Named related program(s)/system(s), shown only when status === 'existing' */
   statusNote?: string
@@ -101,14 +103,6 @@ export interface SourceItem {
   type: 'primary' | 'report' | 'reference'
 }
 
-/** A short block of principles shown under 目指す未来 (civic only for now). */
-export interface PolicyStance {
-  heading: string
-  title: string
-  body: string[]
-  items: { label: string; text: string }[]
-}
-
 export interface Policy {
   slug: string
   number: string
@@ -116,11 +110,13 @@ export interface Policy {
   name: string
   tagline: string
   image: string
-  /** Short summary shown on the top-page card — unchanged since Ver.1 */
+  /** Policy body text (2026-12-17 leaflet definition, fixed wording) */
   summary: string
+  /** 対象 (2026-12-17 leaflet definition, fixed wording) */
+  target: string
+  /** Leaflet short form of the themes, same order as `initiatives` */
+  leafletThemes: string[]
   background: string[]
-  /** Shown under 目指す未来 after the background text */
-  stance?: PolicyStance
   initiatives: PolicyInitiative[]
   challenges: string[]
   existingSystems: string[]
@@ -134,6 +130,33 @@ export interface Policy {
   sourceList?: SourceItem[]
 }
 
+/**
+ * Wording below follows the shared definition with the leaflet and V2MOM
+ * (指示書 2026-12-17 v1.0). Names, order, headings, body text, themes and
+ * 対象 are fixed: do not reword them here.
+ */
+export const policyDefinitionUpdated = '2026-12-17'
+
+/** Shown under the themes on every policy view. */
+export const themesNote =
+  '重点的に取り組むテーマであり、予算化・実施・制度新設が決定済みという意味ではありません。既存施策と重複しないかを調査し、具体的な提案は別途検討します。'
+
+/** 市政への基本姿勢 — supports all four policies, not only 04. */
+export const civicStance: { title: string; text: string }[] = [
+  {
+    title: '見える市政',
+    text: '予算や事業の進捗、政策の成果など、市政に関する情報を市民がわかりやすく確認できる状態を目指します。',
+  },
+  {
+    title: '参加できる市政',
+    text: '年齢や生活環境にかかわらず、市民が意見を届け、地域の未来づくりに関われる仕組みを目指します。',
+  },
+  {
+    title: '改善し続ける市政',
+    text: 'データと現場の声をもとに、政策の効果や課題を確認し、よりよい取り組みへと改善し続ける市政を目指します。',
+  },
+]
+
 export const policies: Policy[] = [
   {
     slug: 'education',
@@ -143,7 +166,15 @@ export const policies: Policy[] = [
     tagline: '子どもから大人まで、学び続けられる宇部へ。',
     image: '/images/policy-education.jpg',
     summary:
-      '子どもたちが自分の可能性を広げられる学びの環境づくりを進めます。デジタル教育の充実と、年代を問わずリスキリングができる機会を増やします。',
+      '年齢や家庭環境、暮らす場所にかかわらず、自分の可能性を広げられる学びの環境を目指します。子どもたちの多様な学びや体験の機会を増やすとともに、社会人やシニアも学び続けられる環境づくりに取り組みます。',
+    target: '子ども、学生、社会人、シニアなど、すべての世代。',
+    leafletThemes: [
+      'IT・AI教育とプログラミング体験',
+      '学び・体験格差への対応',
+      '不登校の子どもの多様な学び',
+      '地域と連携したキャリア教育',
+      '社会人・シニアの学び直し',
+    ],
     background: [
       '宇部で生まれ育った子どもたちが、自分の可能性を信じて挑戦できるように。そして大人になってからも、学び直したいと思ったときにいつでも学べるように。教育・人材育成は、年齢に関係なく「挑戦できるまち」の土台になる分野だと考えています。',
       'IT業界でエンジニアとして働き、多くの人が新しいスキルを身につけて一歩を踏み出す瞬間を見てきた経験から、学びの機会をどう増やしていくかを考えていきます。',
@@ -155,7 +186,7 @@ export const policies: Policy[] = [
         status: 'unconfirmed',
       },
       {
-        title: '家庭環境や地域による体験格差への対応',
+        title: '家庭環境や地域による学び・体験格差への対応',
         desc: '家庭の経済状況や住んでいる地域によって、学びや体験の機会に差が生まれないよう、公的な学びの場や支援の充実を検討します。',
         status: 'unconfirmed',
       },
@@ -166,12 +197,12 @@ export const policies: Policy[] = [
         statusNote: '校内ふれあい教室（全12中学校）、フリースクール等利用支援補助金、訪問型家庭教育支援事業',
       },
       {
-        title: '地元企業・大学と連携したキャリア教育',
+        title: '地域企業や大学と連携したキャリア教育',
         desc: '地元の企業や大学と連携し、子どもたちが宇部で働く・挑戦する未来を具体的にイメージできるキャリア教育の機会をつくります。',
         status: 'unconfirmed',
       },
       {
-        title: '社会人・シニアの生涯学習',
+        title: '社会人・シニアの学び直し',
         desc: '子育てや仕事をしながらでも、また年齢を重ねてからでも学び直せるよう、社会人・シニア向けの学びの場やリスキリングの機会を広げます。',
         status: 'existing',
         statusNote: 'うべシニア大学',
@@ -246,42 +277,52 @@ export const policies: Policy[] = [
     number: '02',
     emoji: '💼',
     name: '仕事・産業振興',
-    tagline: '何歳からでも、新しい挑戦ができる宇部へ。',
+    tagline: '宇部に暮らしながら、多様な仕事や働き方を選べるまちへ。',
     image: '/images/policy-work.jpg',
     summary:
-      '地域産業と新しい働き方をつなぎ、宇部で挑戦できる仕事を増やします。スタートアップ支援と副業・テレワーク環境の整備に取り組みます。',
+      '地域企業の成長と、一人ひとりのキャリア形成の両方を支える環境を目指します。地域産業と新しい技術、人材、働き方をつなぎ、宇部に暮らしながら自分らしく働ける選択肢を増やします。',
+    target: '地域企業、経営者、働く人、学生、起業希望者、再就職希望者など。',
+    leafletThemes: [
+      '地元中小企業のデジタル・AI活用',
+      '起業・新規事業への支援',
+      '事業承継と人材確保',
+      'テレワーク・副業など多様な働き方',
+      '再就職・キャリア形成への支援',
+      '地域企業と大学・人材の連携',
+    ],
     background: [
       '「やりたい仕事がないから都市部へ」ではなく、「宇部にいながら挑戦できる」を当たり前にしたい。エンジニアとして働き、起業も経験した中で、地域産業とテクノロジー、新しい働き方をどうつなげるかを考え続けてきました。',
       '年齢や経歴に関わらず、何度でも新しい挑戦ができる仕事・産業のあり方を、宇部から広げていきたいと考えています。',
     ],
     initiatives: [
       {
-        title: '地元中小企業のDX・AI活用',
+        title: '地元中小企業のデジタル技術・AI活用',
         desc: '地元の中小企業がデジタル技術やAIを取り入れやすくなるよう、情報提供や相談の機会を増やし、生産性向上や新しい挑戦を後押しします。',
         status: 'existing',
         statusNote: '宇部市中小企業等DX推進事業費補助金',
         statusUrl: 'https://www.city.ube.yamaguchi.jp/shisei/hojyojyosei/1010994/1028886.html',
       },
       {
-        title: 'リモートワーク、副業、短時間勤務の普及',
+        title: '起業・新規事業・スタートアップ支援',
+        status: 'unconfirmed',
+      },
+      {
+        title: '地域企業の事業承継と人材確保',
+        status: 'unconfirmed',
+      },
+      {
+        title: 'テレワーク・副業など多様な働き方',
         desc: '子育てや介護、体調などの事情があっても働き続けられるよう、リモートワークや副業、短時間勤務など多様な働き方が広がる環境づくりを進めます。',
         status: 'unconfirmed',
       },
       {
-        title: '定年後の再就職やシニアの就業機会',
-        desc: '定年後も働きたい、社会とつながっていたいという方が、経験や技術を活かして再び活躍できる機会を増やします。',
+        title: '再就職・キャリア形成への支援',
         status: 'existing',
         statusNote: '宇部市シルバー人材センター',
         statusUrl: 'https://webc.sjc.ne.jp/ubesc/index',
       },
       {
-        title: '年齢を問わないリスキリング',
-        desc: '何歳からでも新しいスキルを学び直せるよう、社会人向けのリスキリング(学び直し)の機会を、企業・教育機関と連携しながら広げます。',
-        status: 'unconfirmed',
-      },
-      {
-        title: '起業支援と地域企業の事業承継',
-        desc: 'これから挑戦する人への起業支援と、後継者不足に悩む地域企業の事業承継、両方の課題に向き合う仕組みづくりを検討します。',
+        title: '地元企業・大学・市内外の人材をつなぐ仕組み',
         status: 'unconfirmed',
       },
     ],
@@ -368,19 +409,28 @@ export const policies: Policy[] = [
     slug: 'childcare',
     number: '03',
     emoji: '🌱',
-    name: '女性・少子化・子育て支援',
-    tagline: '希望するライフプランを実現できる宇部へ。',
+    name: '子育て・暮らしの支援',
+    tagline: 'ライフステージにかかわらず、自分らしく暮らせる宇部へ。',
     image: '/images/policy-childcare.jpg',
     summary:
-      '子育て、仕事、暮らしを一人で抱え込まない地域づくりを目指します。保育環境の充実と、ライフステージを問わず活躍できる仕組みをつくります。',
+      '結婚、出産、子育て、仕事、介護など、人生のさまざまな場面で自分が望む選択をできる環境を目指します。暮らしの困りごとを一人で抱え込まず、必要な支援や地域とのつながりを得られるまちづくりに取り組みます。',
+    target: '子育て世帯、ひとり親家庭、介護を担う方、高齢者、障害のある方を含む、すべての市民。',
+    leafletThemes: [
+      '希望する結婚・出産・子育てへの支援',
+      '病児保育、一時預かり、放課後の居場所',
+      '妊娠期から子育て期までの相談',
+      '多様な家庭への支援',
+      '育児・介護と仕事の両立',
+      '高齢者・障害のある方の生活環境',
+      '地域の移動手段・公共交通',
+    ],
     background: [
       '仕事と子育てを両立しながら、悩み、迷い、それでも一歩ずつ進んできた経験があります。だからこそ、「結婚したい」「子どもを持ちたい」「仕事も続けたい」といった一人ひとりの希望が、我慢せずに実現できる宇部にしたいと考えています。',
       '少子化は宇部だけの課題ではありませんが、地域として何ができるかを、当事者の声に耳を傾けながら考えていきます。',
     ],
     initiatives: [
       {
-        title: '希望する結婚・出産・子ども数の実現に向けた支援',
-        desc: '結婚、出産、子どもの人数について、一人ひとりが希望する形を実現しやすくなるよう、経済的・心理的なハードルを下げる支援のあり方を検討します。',
+        title: '希望する結婚・出産・子育てを支える環境',
         status: 'unconfirmed',
       },
       {
@@ -390,19 +440,28 @@ export const policies: Policy[] = [
         statusNote: '病児保育（すくすくハウス）、幼稚園一時預かり推進事業',
       },
       {
-        title: '出産・育児後の再就職と学び直し',
-        desc: '出産や育児でキャリアを離れた後も、無理なく再就職や学び直しができるよう、伴走型の支援を充実させます。',
+        title: '妊娠期から子育て期までの相談・孤立防止',
+        desc: '妊娠期から子育て期まで、切れ目なく相談できる体制を整え、一人で抱え込み孤立してしまう状況を防ぎます。',
         status: 'unconfirmed',
       },
       {
-        title: '育児・介護と両立できる柔軟な働き方',
+        title: 'ひとり親家庭を含む多様な家庭への支援',
+        status: 'unconfirmed',
+      },
+      {
+        title: '育児・介護と仕事の両立',
         desc: '育児や介護をしながらでも自分らしく働き続けられるよう、柔軟な働き方が選べる環境づくりを、企業とも連携しながら進めます。',
         status: 'unconfirmed',
       },
       {
-        title: '妊娠期から子育て期までの相談・孤立防止',
-        desc: '妊娠期から子育て期まで、切れ目なく相談できる体制を整え、一人で抱え込み孤立してしまう状況を防ぎます。',
+        title: '高齢者や障害のある方も暮らしやすい生活環境',
         status: 'unconfirmed',
+      },
+      {
+        title: '通学・通勤・通院・買い物を支える地域の移動手段',
+        desc: '車を運転しない・できない方も含め、地域ごとの移動ニーズに応じた公共交通のあり方を、市民や事業者と一緒に検討します。',
+        status: 'existing',
+        statusNote: '宇部市地域公共交通計画、デマンドバス（2018年〜）',
       },
     ],
     challenges: [
@@ -479,24 +538,20 @@ export const policies: Policy[] = [
     tagline: '市民とともに、未来をつくる宇部へ。',
     image: '/images/policy-city.jpg',
     summary:
-      '市民の声が届きやすく、わかりやすく開かれた市政を目指します。デジタル化による行政手続きの簡素化と、若者が参加しやすい仕組みを推進します。',
+      '市民の声が届きやすく、行政の取り組みがわかりやすく、誰もが参加できる市政を目指します。デジタル技術を活用しながら、市民の声とデータに基づいて政策を検証し、改善し続ける仕組みづくりに取り組みます。',
+    target: 'すべての市民、地域団体、行政、地域企業など。',
+    leafletThemes: [
+      '幅広い世代の市民参加',
+      '予算・事業進捗・政策成果の可視化',
+      '行政手続きのオンライン化・簡素化',
+      'デジタル利用への支援',
+      '市民の意見と対応状況の共有',
+      '政策の検証と改善',
+    ],
     background: [
       '行政が一方的に決めるのではなく、市民一人ひとりの声が届き、まちづくりに反映されていく。そんな開かれた市政を目指したいと考えています。',
       '技術コミュニティの運営を通じて、多様な立場の人が対話しながら物事を進めていく場づくりに携わってきた経験を、行政と市民の対話にも活かしていきたいです。',
     ],
-    stance: {
-      heading: '市政運営の基本姿勢',
-      title: '見える・参加できる・改善し続ける市政へ',
-      body: [
-        '行政の情報や意思決定の過程をわかりやすく公開し、市民が政策づくりに参加できる機会を広げます。',
-        'データと現場の声の両方を大切にし、根拠に基づいて課題を捉え、政策の成果を検証しながら改善を続ける市政を目指します。',
-      ],
-      items: [
-        { label: '見える', text: '情報公開・透明性' },
-        { label: '参加できる', text: '市民参加・対話' },
-        { label: '改善する', text: 'データ活用・効果検証' },
-      ],
-    },
     initiatives: [
       {
         title: '若者からシニアまで幅広い世代の市民参加',
@@ -505,22 +560,19 @@ export const policies: Policy[] = [
         statusNote: '若者会議、高校生議会',
       },
       {
-        title: '予算、事業進捗、政策成果の可視化',
+        title: '予算・事業進捗・政策成果の可視化',
         desc: '税金がどう使われ、事業がどのように進んでいるのか、市民が確認しやすい形での情報公開・可視化を進めます。公開するだけでなく、政策ごとに目標と成果を確認できる仕組みを整えます。データと市民の声をもとに効果を検証し、必要に応じて施策を見直すことで、継続的な改善につなげます。',
         status: 'existing',
         statusNote: '予算・決算の公開、議会会議録検索システム',
       },
       {
-        title: '行政手続きのオンライン化とデジタル支援',
-        desc: '行政手続きをオンラインで完結できる範囲を広げるとともに、デジタルが苦手な方にも寄り添った支援を併せて行います。',
+        title: '行政手続きのオンライン化・簡素化',
         status: 'existing',
         statusNote: '宇部市DX推進計画（令和5〜8年度）、スマート申請',
       },
       {
-        title: '地域の移動ニーズに応じた公共交通',
-        desc: '車を運転しない・できない方も含め、地域ごとの移動ニーズに応じた公共交通のあり方を、市民や事業者と一緒に検討します。',
-        status: 'existing',
-        statusNote: '宇部市地域公共交通計画、デマンドバス（2018年〜）',
+        title: 'デジタル機器に不慣れな方への支援',
+        status: 'unconfirmed',
       },
       {
         title: '市民から寄せられた意見と対応状況の共有',
@@ -528,6 +580,10 @@ export const policies: Policy[] = [
         status: 'existing',
         statusNote: 'パブリックコメント制度（A〜D区分での回答を公表）',
         statusUrl: 'https://www.city.ube.yamaguchi.jp/shisei/kouhou/ikenchoushuu/1007973/index.html',
+      },
+      {
+        title: 'データと現場の声に基づく政策の検証・改善',
+        status: 'unconfirmed',
       },
     ],
     challenges: [

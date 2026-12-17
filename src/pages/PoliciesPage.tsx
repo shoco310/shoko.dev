@@ -1,11 +1,11 @@
 import PageLayout from '../components/PageLayout'
 import { ButtonLink, Section } from '../components/ui'
-import { policies } from '../data/policy'
+import { civicStance, policies, themesNote } from '../data/policy'
 import { routeHref } from '../router'
 
 /**
  * 4つの重点政策: compare the four policies side by side. Every word comes from
- * src/data/policy.ts (name, tagline, summary, initiative titles); the long
+ * src/data/policy.ts (name, tagline, summary, 対象, themes); the long
  * text stays on each policy page.
  */
 export default function PoliciesPage() {
@@ -29,7 +29,8 @@ export default function PoliciesPage() {
                 </span>
                 <span className="policy-rows__body">
                   <span className="policy-rows__summary">{p.summary}</span>
-                  <span className="policy-rows__label">主な取り組み</span>
+                  <span className="policy-rows__target">対象：{p.target}</span>
+                  <span className="policy-rows__label">重点的に取り組むテーマ</span>
                   <span className="policy-rows__list">
                     {p.initiatives.map(i => (
                       <span key={i.title}>{i.title}</span>
@@ -41,6 +42,11 @@ export default function PoliciesPage() {
             </li>
           ))}
         </ol>
+        <p className="page__muted">※{themesNote}</p>
+        <p className="page__muted">
+          4つの政策すべてを、市政への基本姿勢「{civicStance.map(c => c.title).join('・')}」が支えます。
+          <a href={routeHref({ name: 'vision' })}>V2MOMで見る</a>
+        </p>
         <p className="policies-related">
           <ButtonLink href={routeHref({ name: 'vision' })} variant="text">
             V2MOM（目指す未来）

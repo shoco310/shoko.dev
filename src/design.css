@@ -580,6 +580,10 @@ body {
 .take-part-grid--1 {
   grid-template-columns: 1fr;
 }
+.take-part-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
 .take-part-item {
   display: flex;
   flex-direction: column;
@@ -609,8 +613,17 @@ body {
   line-height: 1.75;
   color: #4b5563;
 }
-.take-part-item__cta {
+.take-part-item__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
   margin-top: auto;
+}
+@media (max-width: 1000px) {
+  .take-part-grid--3 {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
 }
 @media (max-width: 760px) {
   .take-part-grid {
@@ -1815,62 +1828,6 @@ a.profile-award:hover {
   white-space: nowrap;
 }
 
-/* ===== Policy page: 市政運営の基本姿勢 ===== */
-.policy-stance__title {
-  margin: 0 0 var(--space-1) !important;
-  font-size: var(--fs-h3) !important;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--ink);
-}
-.policy-detail__section .policy-stance__body {
-  font-size: 0.9375rem;
-  line-height: 1.75;
-  margin-bottom: 10px;
-}
-.policy-stance__items {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin: var(--space-3) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
-}
-.policy-stance__items li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: var(--space-2) var(--space-2);
-}
-.policy-stance__items li:first-child {
-  padding-left: 0;
-}
-.policy-stance__items li + li {
-  border-left: 1px solid var(--line-soft);
-}
-.policy-stance__label {
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  color: var(--pink-dark);
-}
-.policy-stance__text {
-  font-size: 0.9375rem;
-  color: var(--gray);
-}
-@media (max-width: 600px) {
-  .policy-stance__items {
-    grid-template-columns: 1fr;
-  }
-  .policy-stance__items li,
-  .policy-stance__items li:first-child {
-    padding: 12px 0;
-  }
-  .policy-stance__items li + li {
-    border-left: 0;
-    border-top: 1px solid var(--line-soft);
-  }
-}
 .v2mom-candidates-lead {
   max-width: var(--measure);
   margin: 0 0 var(--space-2);
@@ -1980,8 +1937,7 @@ a.profile-award:hover {
   border-top: 0;
 }
 .v2mom-values,
-.research-summary,
-.policy-stance__items {
+.research-summary {
   border-top: 0;
   border-bottom: 0;
 }
@@ -2086,4 +2042,55 @@ a.profile-award:hover {
   .research-block {
     padding: var(--space-2);
   }
+}
+
+/* ===== Policy page: 2026-12-17 definition (summary, 対象, pending items) ===== */
+.policy-detail__section .policy-detail__summary {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.policy-detail__section .policy-detail__target {
+  padding: var(--space-2) var(--space-3);
+  background: #f3f4f6;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+}
+.policy-detail__section .policy-detail__lead {
+  margin: 0 0 var(--space-2);
+  font-weight: 700;
+  color: var(--pink-dark);
+}
+.policy-detail__pending {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+}
+.policy-detail__pending > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: var(--space-2) var(--space-3);
+  background: #f3f4f6;
+  border-radius: 8px;
+}
+.policy-detail__pending dt {
+  font-weight: 700;
+}
+.policy-detail__pending dd {
+  margin: 0;
+  color: var(--gray);
+}
+.policy-detail__section .policy-detail__updated {
+  margin-top: var(--space-3);
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+.policy-rows__target {
+  font-size: 0.875rem;
+  color: var(--gray);
+}
+.policy-detail__section .policy-detail__initiatives + .policy-detail__data-source-note {
+  margin-top: var(--space-3);
 }

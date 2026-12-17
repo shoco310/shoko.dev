@@ -5,6 +5,8 @@ import { IconLine } from '../components/icons'
 import { associationFormUrl, lineUrl } from '../data/social'
 import { operator, supportersAssociation } from '../data/site'
 import { routeHref } from '../router'
+import { voiceEnabled } from '../data/features'
+import { participation } from '../data/participation'
 import {
   AREA_MAX,
   FREQUENCY_OPTIONS,
@@ -156,12 +158,11 @@ export default function JoinPage() {
   return (
     <PageLayout en="JOIN US" title="一緒に活動する">
       <section className="join-intro">
-        <h2 className="join-intro__title">宇部の未来を、一緒につくりませんか？</h2>
+        <h2 className="join-intro__title">{participation.volunteer.title}</h2>
         <p>
-          {supportersAssociation}では、地域の課題を知り、政策を考え、日々の活動を支えてくださるボランティアを募集しています。
+          {supportersAssociation}では、{participation.volunteer.text}
+          {participation.volunteer.note}
         </p>
-        <p>特別な経験や知識は必要ありません。</p>
-        <p>ご自身の得意なことや都合に合わせて、できるときに、できる範囲で参加いただけます。</p>
         <ul className="join-points" aria-label="参加のしかた">
           <li>経験・知識は不要</li>
           <li>できるときに、できる範囲で</li>
@@ -398,14 +399,17 @@ export default function JoinPage() {
   )
 }
 
-/** Moved from the top page's 「後援会のご案内」 section (wording unchanged). */
+/**
+ * 活動を応援する (2026-12-17 wording). Joining the association and LINE stay
+ * two separate links; then a link to 声を届ける, the third way to take part.
+ */
 function AssociationSection() {
   return (
-    <PageSection title="後援会のご案内">
+    <>
+    <PageSection title={participation.support.title}>
       <p>
-        さとうしょうこ後援会では、活動を応援してくださる方を募集しています。
-        LINE公式アカウントでは、活動報告やイベント情報をいち早くお届けします。
-        一緒に、挑戦できる宇部をつくりましょう。
+        {participation.support.association}
+        {participation.support.line}
       </p>
       <div className="join-association__btns">
         <a href={lineUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
@@ -417,5 +421,16 @@ function AssociationSection() {
         </a>
       </div>
     </PageSection>
+    {voiceEnabled && (
+      <PageSection title={participation.voice.title}>
+        <p>{participation.voice.text}</p>
+        <p>
+          <a href={routeHref({ name: 'voice' })} className="btn btn--secondary">
+            意見を送る →
+          </a>
+        </p>
+      </PageSection>
+    )}
+    </>
   )
 }

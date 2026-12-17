@@ -20,18 +20,25 @@ export const v2momMeta = {
 
 export const vision = {
   title: '誰もが挑戦できる宇部へ。',
-  subtitle: '「やってみたい」を、諦めなくていい街。',
+  subtitle: '「やってみたい」を、諦めなくていいまち。',
+  /** Vision text shared with the leaflet (2026-12-17), fixed wording */
+  lead: [
+    '生まれた環境や年齢、経済状況、暮らす場所によって、一人ひとりの可能性が制限されないまちを目指します。',
+    '挑戦することも、しないことも、自分の意思で選べること。',
+  ],
   core: '人は、環境と選択肢によって変わる。',
   body:
     '人は、環境と選択肢によって変わる。生まれ育った場所や年齢、性別、家庭環境によって、人生の可能性が狭まってほしくない。多様な人や生き方に出会い、自分の可能性を知る。自分の意思で未来を選び、やりたいことを実現できる。一人ひとりの選択肢が増えることで、人生がもっと自由に、もっと楽しくなる。そんな宇部を目指す。',
-  /** The manuscript asks for this to be stated plainly at the top of the page. */
-  emphasis: '挑戦を強いるのではなく、やりたいときに選べる環境を増やす。',
+  /** Stated plainly at the top of the page (leaflet wording, 2026-12-17). */
+  emphasis: '挑戦を強いるのではなく、やりたいと思ったときに選べる環境を増やします。',
 }
 
 export interface Value {
   verb: string
   title: string
+  /** Leaflet wording (2026-12-17): the aim, then what it means */
   body: string
+  detail: string
   question: string
 }
 
@@ -39,57 +46,31 @@ export const values: Value[] = [
   {
     verb: '知る',
     title: '選択肢を増やす',
-    body: '知らないことで可能性を諦めなくていい社会へ。多様な仕事・生き方・学び方に触れる機会を広げる。',
+    body: '知らないことで可能性を諦めなくていい社会へ。',
+    detail: '必要な情報や制度、学び、仕事、支援の機会にアクセスできる環境をつくります。',
     question: '市民が新しい可能性を知る機会は増えるか？',
   },
   {
     verb: '選ぶ',
     title: '自分で選べる',
-    body: '誰かの正解を押し付けない。挑戦することも、しないことも、自分の意思で決められる。',
+    body: '挑戦することも、しないことも、自分の意思で決められる社会へ。',
+    detail: '年齢や家庭環境、暮らす場所にかかわらず、多様な選択肢を持てる環境をつくります。',
     question: '本人の意思と選択の自由を尊重できているか？',
   },
   {
     verb: '実現する',
     title: '実現できる環境をつくる',
-    body: '意欲だけでは越えられない経済的・時間的・制度的な障壁を減らす。',
+    body: 'やりたいことを、環境を理由に諦めなくていい社会へ。',
+    detail: '経済的・時間的・制度的な障壁を減らし、一人ひとりの選択を支えます。',
     question: '「やってみたい」を妨げる具体的な壁を減らせるか？',
   },
 ]
 
-/**
- * Methods: field name, catchphrase and a short description for each policy.
- * Links go to the policy pages.
+/*
+ * Methods = the four policies. Their names, headings and body text live in
+ * src/data/policy.ts (one definition shared with the leaflet), so they are
+ * not repeated here.
  */
-export const methods: { slug: string; field: string; aim: string; description: string }[] = [
-  {
-    slug: 'education',
-    field: '教育・人材育成',
-    aim: '知らない未来を、知って選べるまちへ',
-    description:
-      '子どもから大人まで、多様な仕事や生き方、学びの選択肢に触れられる機会を広げます。地域や世代を超えた人との出会いや学びを通じて、一人ひとりが自分の可能性を見つけられる環境を目指します。',
-  },
-  {
-    slug: 'work',
-    field: '仕事・産業',
-    aim: '宇部にいても、挑戦できるまちへ',
-    description:
-      '地域の企業や産業の強みを活かしながら、新しい働き方や仕事に挑戦できる機会を広げます。起業やキャリア形成、多様な働き方を支え、宇部に暮らしながら自分らしい仕事を選べる環境を目指します。',
-  },
-  {
-    slug: 'childcare',
-    field: '女性・子育て',
-    aim: 'ライフステージで可能性を諦めない',
-    description:
-      '妊娠・出産・子育て・介護など、ライフステージの変化によって、仕事や学び、挑戦の機会が制限されない社会を目指します。性別にかかわらず、一人ひとりが希望する生き方を選べる環境を整えます。',
-  },
-  {
-    slug: 'civic',
-    field: '市民参加・行政改革',
-    aim: 'まちの未来を、市民とともにつくる',
-    description:
-      '行政の情報や意思決定の過程をわかりやすく公開し、誰もが市政を知り、意見を届けられる環境を目指します。市民との対話とデータに基づいて政策を考え、成果を検証しながら改善し続ける市政を目指します。',
-  },
-]
 
 /** 横断する行動原則: name, a short bold message, and the explanation. */
 export const principles: { title: string; lead: string; body: string }[] = [
@@ -157,15 +138,15 @@ export const voiceDefinition: string[] = [
   '受け付けた政策提案は対応状況を100%記録する。政策検討につながった件数、反映・未反映の理由も可能な範囲で公開する。',
 ]
 
-export const fieldIndicators: { field: string; body: string }[] = [
-  { field: '教育', body: '新しく知った職業・生き方、体験や学習への次の行動。' },
-  { field: '仕事', body: '支援制度を知り、相談・学習・起業準備へ進んだ割合。' },
-  { field: '子育て', body: '支援制度の利用障壁の特定数、改善状況。' },
-  { field: '市民参加', body: '意見受付数、対応状況公開率、参加者の多様性。' },
+export const fieldIndicators: { slug: string; field: string; body: string }[] = [
+  { slug: 'education', field: '教育', body: '新しく知った職業・生き方、体験や学習への次の行動。' },
+  { slug: 'work', field: '仕事', body: '支援制度を知り、相談・学習・起業準備へ進んだ割合。' },
+  { slug: 'childcare', field: '子育て', body: '支援制度の利用障壁の特定数、改善状況。' },
+  { slug: 'civic', field: '市民参加', body: '意見受付数、対応状況公開率、参加者の多様性。' },
 ]
 
 /**
- * Indicators being considered for the 市政運営の基本姿勢 (transparency,
+ * Indicators being considered for the 市政への基本姿勢 (transparency,
  * participation, data). No targets yet: they are set only after the
  * definition and measurement method are settled.
  */
