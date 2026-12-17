@@ -17,7 +17,7 @@ import { researchHref } from './ResearchPage'
 
 /**
  * One policy, in five blocks shared by all four pages:
- * 目指す状態 / 現状と課題（既存の行政施策）/ 重点テーマ（具体的な提案・
+ * 目指す状態（政策の背景）/ 現状と課題（既存の行政施策）/ 重点的に取り組むテーマ（具体的な提案・
  * 実現に向けた課題）/ 根拠となるデータや資料 / 調査・検討状況（評価指標・
  * 更新日）, then a link to the full change history (#/changes).
  * The text itself comes unchanged from
@@ -38,7 +38,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
   const blocks = [
     { id: 'future', title: '目指す状態' },
     { id: 'current', title: '現状と課題' },
-    { id: 'proposals', title: '重点テーマ' },
+    { id: 'proposals', title: '重点的に取り組むテーマ' },
     { id: 'evidence', title: '根拠となるデータや資料' },
     { id: 'research', title: '調査・検討状況' },
   ]
@@ -91,9 +91,12 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
             <strong>対象：</strong>
             {policy.target}
           </p>
-          {policy.background.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+          <div className="policy-detail__sub">
+            <h3 className="policy-detail__subheading">政策の背景</h3>
+            {policy.background.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
         </Block>
 
         <Block id="current" n={2} title="現状と課題">
@@ -127,8 +130,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
           )}
         </Block>
 
-        <Block id="proposals" n={3} title="重点テーマ">
-          <p className="policy-detail__lead">重点的に取り組むテーマ</p>
+        <Block id="proposals" n={3} title="重点的に取り組むテーマ">
           <ol className="policy-detail__initiatives">
             {policy.initiatives.map((item, i) => (
               <li key={item.title}>
@@ -158,7 +160,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
               </li>
             ))}
           </ol>
-          <p className="policy-detail__data-source-note">※{themesNote}</p>
+          <p className="policy-detail__data-source-note">{themesNote}</p>
           <dl className="policy-detail__pending">
             <div>
               <dt>具体的な提案・検討内容</dt>
@@ -266,7 +268,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
             </div>
           )}
           {issuesEnabled && <PolicyIssues slug={policy.slug} level={3} />}
-          <p className="policy-detail__updated">政策の定義：{formatJaDate(policyDefinitionUpdated)}更新</p>
+          <p className="policy-detail__updated">最終更新日：{formatJaDate(policyDefinitionUpdated)}</p>
         </Block>
 
         <p className="policy-detail__history-link">
