@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import PageLayout, { PageSection } from '../components/PageLayout'
 import Turnstile from '../components/Turnstile'
-import { IconLine } from '../components/icons'
-import { associationFormUrl, lineUrl } from '../data/social'
 import { operator, supportersAssociation } from '../data/site'
 import { routeHref } from '../router'
 import { voiceEnabled } from '../data/features'
@@ -400,26 +398,20 @@ export default function JoinPage() {
 }
 
 /**
- * 活動を応援する (2026-12-17 wording). Joining the association and LINE stay
- * two separate links; then a link to 声を届ける, the third way to take part.
+ * The other two ways to take part. Joining the association, donating and
+ * LINE/SNS moved to #/support (指示書「応援する」ページの新設); this page
+ * stays the volunteer page and only links there.
  */
 function AssociationSection() {
   return (
     <>
     <PageSection title={participation.support.title}>
+      <p>{participation.support.association}</p>
       <p>
-        {participation.support.association}
-        {participation.support.line}
+        <a href={routeHref({ name: 'support' })} className="btn btn--secondary">
+          活動を応援する →
+        </a>
       </p>
-      <div className="join-association__btns">
-        <a href={lineUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
-          <IconLine />
-          LINE公式に登録する
-        </a>
-        <a href={associationFormUrl} target="_blank" rel="noopener noreferrer" className="btn btn--secondary">
-          入会フォームへ
-        </a>
-      </div>
     </PageSection>
     {voiceEnabled && (
       <PageSection title={participation.voice.title}>

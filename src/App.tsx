@@ -16,6 +16,7 @@ import PrivacyPage from './pages/PrivacyPage'
 import NotFoundPage from './pages/NotFoundPage'
 import VoicePage from './pages/VoicePage'
 import JoinPage from './pages/JoinPage'
+import SupportPage from './pages/SupportPage'
 import IssuesPage from './pages/IssuesPage'
 import IssueDetailPage from './pages/IssueDetailPage'
 import ChangesPage from './pages/ChangesPage'
@@ -41,6 +42,7 @@ const pageTitles: Partial<Record<Route['name'], string>> = {
   privacy: 'プライバシーポリシー',
   voice: '困りごと・ご意見を送る',
   join: '一緒に活動する',
+  support: '活動を応援する',
   issues: '市民の声',
   changes: '政策の変更履歴',
   events: 'イベント・活動予定',
@@ -179,6 +181,8 @@ function renderPage(route: Route, policy: Policy | undefined) {
       return voiceEnabled ? <VoicePage /> : <NotFoundPage />
     case 'join':
       return volunteerEnabled ? <JoinPage /> : <NotFoundPage />
+    case 'support':
+      return <SupportPage />
     case 'issues':
       return issuesEnabled ? <IssuesPage /> : <NotFoundPage />
     case 'changes':

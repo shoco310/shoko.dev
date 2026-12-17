@@ -21,7 +21,7 @@ describe('router', () => {
   })
 
   it('parses every static page to itself (regression: case fall-through)', () => {
-    for (const name of ['profile', 'vision', 'policies', 'research', 'data', 'activity', 'about', 'privacy', 'voice', 'join', 'changes'] as const) {
+    for (const name of ['profile', 'vision', 'policies', 'research', 'data', 'activity', 'about', 'privacy', 'voice', 'join', 'support', 'changes'] as const) {
       expect(parseHash(`#/${name}`)).toEqual({ name })
       expect(parseHash(`#/${name}/x`)).toEqual({ name: 'notFound' })
     }
@@ -37,6 +37,12 @@ describe('router', () => {
   it('parses the form pages', () => {
     expect(parseHash('#/voice')).toEqual({ name: 'voice' })
     expect(parseHash('#/join')).toEqual({ name: 'join' })
+  })
+
+  it('sends the old #support anchor to the support page', () => {
+    expect(parseHash('#/support')).toEqual({ name: 'support' })
+    expect(routeHref({ name: 'support' })).toBe('#/support')
+    expect(legacyAnchorTarget('support', { volunteerEnabled: false })).toEqual({ route: { name: 'support' } })
   })
 })
 

@@ -1,7 +1,7 @@
 import { routeHref } from '../router'
 import { voiceEnabled, volunteerEnabled } from '../data/features'
 import { supportersAssociation } from '../data/site'
-import { associationFormUrl, lineUrl } from '../data/social'
+import { lineUrl } from '../data/social'
 import { participation, participationHeading } from '../data/participation'
 import { SectionHeading } from './ui'
 
@@ -40,7 +40,7 @@ export default function TakePartSection() {
       text: `${participation.support.association}${participation.support.line}`,
       notes: ['後援会への入会と、LINE公式の登録は別々の手続きです'],
       links: [
-        { href: associationFormUrl, label: '後援会に入会する', external: true },
+        { href: routeHref({ name: 'support' }), label: '応援する' },
         { href: lineUrl, label: 'LINE公式に登録する', external: true, secondary: true },
       ],
     },
