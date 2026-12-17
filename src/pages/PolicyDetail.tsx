@@ -142,7 +142,10 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
                   )}
                 </div>
                 <div className="policy-detail__initiative-right">
-                  {item.desc && <p>{item.desc}</p>}
+                  <p>{item.desc}</p>
+                  {item.status !== 'existing' && (
+                    <p className="policy-detail__status-note">既存施策・関連制度を調査中</p>
+                  )}
                   {item.status === 'existing' && item.statusNote && (
                     <p className="policy-detail__status-note">
                       関連制度：{item.statusNote}
