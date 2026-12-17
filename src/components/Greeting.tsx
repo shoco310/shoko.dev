@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 /** Plain wrapper (the scroll animations were removed in the 2026-11 design refresh). */
+// Message text: 本人メッセージ from the 2026-12-17 update (fixed wording).
 function Block({ children }: { children: ReactNode }) {
   return <div>{children}</div>
 }
@@ -29,78 +30,30 @@ export default function Greeting({
 
           <Block>
             <p>
-              28歳の時に地元を離れ東京へ。エンジニアとしてIT業界で働き、技術広報やコミュニティ運営に携わり、多くの人が新しい一歩を踏み出す瞬間を見てきました。
-              技術を学ぶ機会、新しい仕事との出会い、挑戦を応援してくれる仲間とのつながり。そうした環境が、人の可能性を大きく広げることを実感してきました。
-              そして13年の時を経て、今度は自分が育った地元・宇部に、その経験を還元したいと思うようになりました。
+              宇部市東岐波で育ち、21歳で母になりました。シングルマザーとして子どもを育てながら働き、悩み、迷い、それでも一歩ずつ挑戦を続けてきました。
             </p>
-          </Block>
-
-          <Block>
             <p>
-              振り返ると、私自身も決して順風満帆な人生ではありませんでした。仕事と子育てを両立しながら、悩み、迷い、それでも一歩ずつ挑戦を続けてきました。エンジニアとして技術を学び、コミュニティ活動を通じて全国の仲間と出会い、そして起業にも挑戦しました。
-              だからこそ強く感じています。<br />
-              <strong>人の可能性は、生まれた環境や年齢で決まるものではありません。</strong>
+              28歳で地元を離れ、東京のIT業界へ。エンジニアとして技術を学び、技術広報やコミュニティ運営に携わるなかで、多くの人が新しい一歩を踏み出す瞬間を見てきました。私自身も、学ぶ機会と、応援してくれる仲間に何度も助けられてきました。
             </p>
+            <p>今度は私が、これまで受け取ってきたものを、育ったまち・宇部に返したい。</p>
+            <p>
+              宇部に暮らすことも、外に出ることも、再び戻ってくることも、自分の意思で選べること。そして、どこに暮らしていても、自分の可能性を諦めなくていいこと。
+            </p>
+            <p>そんな環境を、皆さんと一緒につくっていきたいと思っています。</p>
           </Block>
-
-          <div
-            className="greeting__principles"
-          >
-            {[
-              '学ぶ機会があること。',
-              '挑戦を応援してくれる人がいること。',
-              '困ったときに相談できる場所があること。',
-            ].map(text => (
-              <div key={text} className="greeting__principle">
-                <span className="greeting__principle-check" aria-hidden="true">✓</span>
-                <span>{text}</span>
-              </div>
-            ))}
-
-          </div>
 
           <div className="greeting__divider" />
           <Block>
-            <p> そうした環境があれば、人は何歳からでも、新しい一歩を踏み出すことができます。</p>
             <p>
-              しかし今、宇部では人口減少や若者の流出が進み、「やりたいことがあれば都市部へ」という考え方が当たり前になりつつあります。私は、宇部に暮らしながらでも学び、働き、子育てをし、自分らしく挑戦できる環境を増やしたい。
+              <strong>人の可能性は、生まれた環境や年齢で決まるものではありません。</strong>
             </p>
-          </Block>
-
-          <div
-            className="greeting__vision"
-          >
-            {[
-              { emoji: '🌱', text: '子どもたちが未来に希望を持てるまち。' },
-              { emoji: '💼', text: '働く世代が新しいことに挑戦できるまち。' },
-              { emoji: '🤝', text: '子育てや介護をしながらでも、自分らしく活躍できるまち。' },
-              { emoji: '✨', text: '年齢や性別、立場に関係なく、一人ひとりの挑戦が応援されるまち。' },
-            ].map(item => (
-              <div key={item.text} className="greeting__vision-item">
-                <span className="greeting__vision-emoji" aria-hidden="true">{item.emoji}</span>
-                <span>{item.text}</span>
-              </div>
-            ))}
-          </div>
-
-          <Block>
-            <p>
-              そんな宇部を、皆さんと一緒につくっていきたいと思っています。
-            </p>
-            <p>
-              地域の声を聞き、現場に足を運び、一つひとつの課題に向き合いながら、未来につながる選択肢を増やしていく。<br />
-              そして、宇部から新しい挑戦が生まれ続ける地域を目指していく。
-            </p>
+            <p>挑戦を強いるのではなく、やりたいときに選べる環境を増やします。</p>
           </Block>
 
           <Block>
             <div>
               <img src="/images/more-challenge.png" alt="誰もが挑戦できる宇部へ。" loading="lazy" />
             </div>
-          </Block>
-
-          <Block>
-            <p>その実現に向けて、皆さんとともに歩んでまいります。</p>
           </Block>
 
           <Block>

@@ -10,7 +10,7 @@
     "db:start": "supabase start -x studio,realtime,edge-runtime,logflare,vector,supavisor,postgres-meta,mailpit",
     "db:test": "supabase test db",
     "test": "vitest run",
-    "ogp": "node scripts/ogp/render.mjs public/images/ogp-v2.jpg"
+    "ogp": "node scripts/ogp/render.mjs public/images/ogp-v3.jpg"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
