@@ -244,7 +244,7 @@ function ChangeEditor({
   const base: Form = row
     ? rowToForm(row)
     : correcting
-      ? { ...rowToForm(correcting), change_date: new Date().toISOString().slice(0, 10), corrects: correcting.id, commits: '' }
+      ? { ...rowToForm(correcting), change_date: new Date().toISOString().slice(0, 10), corrects: correcting.id }
       : emptyForm
   const restored = loadDraft(key, emptyForm)
   const hasRestored = !!restored && JSON.stringify(restored) !== JSON.stringify(base)

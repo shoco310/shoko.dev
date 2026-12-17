@@ -42,12 +42,12 @@ export default function ChangesPage() {
       </div>
       <ol className="changes">
         {shown.map(e => (
-          <ChangeEntry key={e.change.id} change={e.change} scope={scopeLabel(e.slugs)} headingLevel={3} />
+          <ChangeEntry key={e.change.id} change={e.change} scope={scopeLabel(e.slugs)} scopeOf={scopeLabel} headingLevel={3} />
         ))}
       </ol>
       <div className="policy-detail__note page__notice">
         <p>
-          公開した記録は、あとから書き換えたり削除したりできない仕組みにしています。誤りがあった場合は、訂正の記録を新しく追加します。変更の詳しい内容は、各記録の「記録」から GitHub の履歴でも確認できます。
+          公開した記録は、あとから書き換えたり削除したりできない仕組みにしています。誤りがあった場合は、訂正の記録を新しく追加し、元の記録の中に、訂正した日と訂正前の内容をあわせて表示します。変更の詳しい内容は、各記録の「記録」から GitHub の履歴でも確認できます。
         </p>
       </div>
     </PageLayout>
