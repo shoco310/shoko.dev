@@ -2057,11 +2057,6 @@ a.profile-award:hover {
   border-radius: 8px;
   font-size: 0.9375rem;
 }
-.policy-detail__section .policy-detail__lead {
-  margin: 0 0 var(--space-2);
-  font-weight: 700;
-  color: var(--pink-dark);
-}
 .policy-detail__pending {
   display: grid;
   gap: var(--space-1);

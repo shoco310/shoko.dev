@@ -17,7 +17,7 @@ import {
   vision,
   voiceDefinition,
 } from '../data/v2mom'
-import { civicStance, policies, policyDefinitionUpdated, themesNote } from '../data/policy'
+import { civicStance, civicStanceLead, policies, policyDefinitionUpdated, themesNote } from '../data/policy'
 import { researchAsOf } from '../data/research'
 import { formatJaDate, jumpTo as jump } from '../lib/inPage'
 
@@ -110,7 +110,7 @@ export default function VisionPage() {
             </li>
           ))}
         </ul>
-        <p className="v2mom-note">※{themesNote}</p>
+        <p className="v2mom-note">{themesNote}</p>
         <div className="v2mom-principles">
           <h3>横断する行動原則</h3>
           <ol>
@@ -146,7 +146,7 @@ export default function VisionPage() {
           id="stance-h"
           kicker="Stance"
           title="市政への基本姿勢"
-          lead="4つの重点政策すべてを支える、市政への基本姿勢です。"
+          lead={civicStanceLead}
         />
         <dl className="v2mom-obstacles civic-stance">
           {civicStance.map(c => (
@@ -279,8 +279,8 @@ export default function VisionPage() {
         <SectionHeading id="status-h" kicker="Status" title="調査・更新状況" />
         <dl className="v2mom-layers">
           <div>
-            <dt>政策の定義</dt>
-            <dd>{formatJaDate(policyDefinitionUpdated)}更新（リーフレットと共通の定義に統一）</dd>
+            <dt>最終更新日</dt>
+            <dd>{formatJaDate(policyDefinitionUpdated)}</dd>
           </div>
           <div>
             <dt>政策調査</dt>

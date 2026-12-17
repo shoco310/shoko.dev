@@ -1,6 +1,6 @@
 import PageLayout from '../components/PageLayout'
 import { ButtonLink, Section } from '../components/ui'
-import { civicStance, policies, themesNote } from '../data/policy'
+import { civicStanceLead, policies, themesNote } from '../data/policy'
 import { routeHref } from '../router'
 
 /**
@@ -42,9 +42,9 @@ export default function PoliciesPage() {
             </li>
           ))}
         </ol>
-        <p className="page__muted">※{themesNote}</p>
+        <p className="page__muted">{themesNote}</p>
         <p className="page__muted">
-          4つの政策すべてを、市政への基本姿勢「{civicStance.map(c => c.title).join('・')}」が支えます。
+          {civicStanceLead}
           <a href={routeHref({ name: 'vision' })}>V2MOMで見る</a>
         </p>
         <p className="policies-related">
