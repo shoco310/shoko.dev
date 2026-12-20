@@ -16,3 +16,6 @@ docs/platform/operations.md
 *.tsbuildinfo
 vite.config.d.ts
 vite.config.js
+# emitted by tsc -b (tsconfig.node.json), never commit
+scripts/*.js
+src/**/*.js
