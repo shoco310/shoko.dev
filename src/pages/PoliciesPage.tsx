@@ -1,11 +1,12 @@
 import PageLayout from '../components/PageLayout'
 import { ButtonLink, Section } from '../components/ui'
-import { civicStanceLead, policies, themesNote } from '../data/policy'
+import { civicStanceLead, policies, policyUpdateNote, policyVersion } from '../data/policy'
+import { formatJaDate } from '../lib/inPage'
 import { routeHref } from '../router'
 
 /**
  * 4つの重点政策: compare the four policies side by side. Every word comes from
- * src/data/policy.ts (name, tagline, summary, 対象, themes); the long
+ * src/data/policy.ts (name, tagline, summary, 対象, 施策 v1.0); the long
  * text stays on each policy page.
  */
 export default function PoliciesPage() {
@@ -30,10 +31,10 @@ export default function PoliciesPage() {
                 <span className="policy-rows__body">
                   <span className="policy-rows__summary">{p.summary}</span>
                   <span className="policy-rows__target">対象：{p.target}</span>
-                  <span className="policy-rows__label">重点的に取り組むテーマ</span>
+                  <span className="policy-rows__label">施策</span>
                   <span className="policy-rows__list">
-                    {p.initiatives.map(i => (
-                      <span key={i.title}>{i.title}</span>
+                    {p.measures.map(m => (
+                      <span key={m}>{m}</span>
                     ))}
                   </span>
                   <span className="policy-rows__more">詳しく見る →</span>
@@ -42,7 +43,9 @@ export default function PoliciesPage() {
             </li>
           ))}
         </ol>
-        <p className="page__muted">{themesNote}</p>
+        <p className="page__muted">
+          {policyUpdateNote}（{policyVersion.version}・{formatJaDate(policyVersion.published)}公開）
+        </p>
         <p className="page__muted">
           {civicStanceLead}
           <a href={routeHref({ name: 'vision' })}>V2MOMで見る</a>

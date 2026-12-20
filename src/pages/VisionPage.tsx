@@ -17,7 +17,7 @@ import {
   vision,
   voiceDefinition,
 } from '../data/v2mom'
-import { civicStance, civicStanceLead, policies, policyDefinitionUpdated, themesNote } from '../data/policy'
+import { civicStance, civicStanceLead, policies, policyDefinitionUpdated, policyUpdateNote, policyVersion } from '../data/policy'
 import { researchAsOf } from '../data/research'
 import { formatJaDate, jumpTo as jump } from '../lib/inPage'
 
@@ -105,12 +105,16 @@ export default function VisionPage() {
                 <span className="v2mom-method__num" aria-hidden="true">{p.number}</span>
                 <span className="v2mom-method__field">{p.name}</span>
                 <span className="v2mom-method__aim">{p.tagline}</span>
-                <span className="v2mom-method__desc">{p.summary}</span>
+                <span className="v2mom-method__measures">
+                  {p.measures.map(m => (
+                    <span key={m}>{m}</span>
+                  ))}
+                </span>
               </a>
             </li>
           ))}
         </ul>
-        <p className="v2mom-note">{themesNote}</p>
+        <p className="v2mom-note">{policyUpdateNote}</p>
         <div className="v2mom-principles">
           <h3>横断する行動原則</h3>
           <ol>
@@ -278,6 +282,12 @@ export default function VisionPage() {
       <Section id="status" width="narrow" labelledBy="status-h">
         <SectionHeading id="status-h" kicker="Status" title="調査・更新状況" />
         <dl className="v2mom-layers">
+          <div>
+            <dt>公開政策</dt>
+            <dd>
+              {policyVersion.version}（{formatJaDate(policyVersion.published)}公開）。{policyUpdateNote}
+            </dd>
+          </div>
           <div>
             <dt>最終更新日</dt>
             <dd>{formatJaDate(policyDefinitionUpdated)}</dd>
