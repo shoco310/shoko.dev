@@ -15,7 +15,7 @@ const snsOrder: SocialKey[] = ['facebook', 'instagram', 'x', 'youtube', 'tiktok'
 const sns = snsOrder.flatMap(key => socialLinks.filter(s => s.key === key))
 
 /**
- * 「応援する」 (#/support): the page the leaflet's QR code opens. Joining the
+ * 「応援する」 (/support): the page the leaflet's QR code opens. Joining the
  * association, donating (準備中 for now) and following/sharing. Volunteering
  * and sending a voice have their own pages and are linked at the bottom.
  * No personal information is collected here.

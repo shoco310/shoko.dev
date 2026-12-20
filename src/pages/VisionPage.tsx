@@ -25,7 +25,7 @@ import { formatJaDate, jumpTo as jump } from '../lib/inPage'
  * V2MOM 2027, in the order of the 2026-12-17 update: 理念 → 3つのステップ
  * (Values) → 4つの重点政策 (Methods) → 市政への基本姿勢 → Obstacles・Measures
  * → 調査・更新状況 → 市民の声. Methods only introduces the four policies;
- * their details live on #/policies and the policy pages.
+ * their details live on /policies and the policy pages.
  */
 export default function VisionPage() {
   return (

@@ -1,6 +1,6 @@
 /**
  * 参加導線の文言 (指示書 2026-12-17 v1.0, section 8). Shared by the top page
- * (TakePartSection), #/join and #/voice so the wording stays the same.
+ * (TakePartSection), /join and /voice so the wording stays the same.
  *
  * voice.text stops before the sentence about publishing summaries with the
  * sender's consent: the form has no per-submission publication consent, so

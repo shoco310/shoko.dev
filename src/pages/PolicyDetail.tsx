@@ -19,7 +19,7 @@ import { researchHref } from './ResearchPage'
  * One policy, in six blocks shared by all four pages:
  * 施策（公開政策 v1.0）/ 目指す状態（政策の背景）/ 現状と課題（既存の行政施策）/ 調査・検討中のテーマ（具体的な提案・
  * 実現に向けた課題）/ 根拠となるデータや資料 / 調査・検討状況（評価指標・
- * 更新日）, then a link to the full change history (#/changes).
+ * 更新日）, then a link to the full change history (/changes).
  * The text itself comes unchanged from
  * src/data/policy.ts; only the order and block headings are shared.
  */

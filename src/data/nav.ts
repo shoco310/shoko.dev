@@ -64,8 +64,8 @@ export const mainNav: NavItem[] = [
 export type ParticipateOption = { label: string; href: string; match: Route['name'][] }
 
 /**
- * Three ways to take part (2026-12-17): 声を届ける (#/voice), 活動に参加する
- * (#/join, volunteering) and 活動を応援する (#/support: association, donation,
+ * Three ways to take part (2026-12-17): 声を届ける (/voice), 活動に参加する
+ * (/join, volunteering) and 活動を応援する (/support: association, donation,
  * SNS). Used by the footer; the header shows 参加する and 応援する as buttons.
  */
 export const participateOptions: ParticipateOption[] = [

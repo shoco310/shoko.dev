@@ -27,25 +27,11 @@ import TakePartSection from './components/TakePartSection'
 import { ActivityTeaser, PolicyTeaser, VisionTeaser } from './components/HomeSections'
 import { issuesEnabled, voiceEnabled, volunteerEnabled } from './data/features'
 import { getPolicyBySlug, type Policy } from './data/policy'
-import { legacyAnchorTarget, routeHref, routeKey, useRoute, type Route } from './router'
-
-const SITE_TITLE = 'さとうしょうこ | 誰もが挑戦できる宇部へ'
+import { SITE_TITLE, staticPages } from './data/pageMeta'
+import { legacyAnchorTarget, navigate, routeHref, routeKey, useRoute, type Route } from './router'
 
 const pageTitles: Partial<Record<Route['name'], string>> = {
-  profile: '私について',
-  vision: 'V2MOM（目指す未来）',
-  policies: '4つの重点政策',
-  research: '政策調査',
-  data: '数字で見る宇部',
-  activity: 'これまでの活動',
-  about: 'このサイトについて',
-  privacy: 'プライバシーポリシー',
-  voice: '困りごと・ご意見を送る',
-  join: '一緒に活動する',
-  support: '活動を応援する',
-  issues: '市民の声',
-  changes: '政策の変更履歴',
-  events: 'イベント・活動予定',
+  ...Object.fromEntries(Object.entries(staticPages).map(([name, m]) => [name, m.title])),
   event: 'イベント',
   report: '活動報告',
   issue: '課題',
@@ -91,7 +77,7 @@ export default function App() {
       // to a page or a different section.
       const legacy = legacyAnchorTarget(route.anchor, { volunteerEnabled })
       if (legacy && 'route' in legacy) {
-        window.location.replace(routeHref(legacy.route))
+        navigate(routeHref(legacy.route), { replace: true })
         return
       }
       const id = legacy?.anchor ?? route.anchor
@@ -118,6 +104,13 @@ export default function App() {
       }, 5000)
       return
     }
+    // '/vision#methods': the section, once the page has rendered.
+    const hashId = window.location.hash.length > 1 ? decodeURIComponent(window.location.hash.slice(1)) : null
+    if (hashId) {
+      requestAnimationFrame(() => document.getElementById(hashId)?.scrollIntoView())
+      if (!first) mainRef.current?.focus({ preventScroll: true })
+      return
+    }
     if (first) return
     window.scrollTo({ top: 0, behavior: 'instant' })
     mainRef.current?.focus({ preventScroll: true })
@@ -125,7 +118,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Hash routing: move focus instead of following '#…', which would change the route. */}
+      {/* Move focus to <main> rather than adding '#main-content' to the URL. */}
       <a
         className="skip-link"
         href="#main-content"

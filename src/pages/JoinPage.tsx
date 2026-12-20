@@ -399,7 +399,7 @@ export default function JoinPage() {
 
 /**
  * The other two ways to take part. Joining the association, donating and
- * LINE/SNS moved to #/support (指示書「応援する」ページの新設); this page
+ * LINE/SNS moved to /support (指示書「応援する」ページの新設); this page
  * stays the volunteer page and only links there.
  */
 function AssociationSection() {
