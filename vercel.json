@@ -9,14 +9,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "shoko-dev.vercel.app"
         }
       ],
-      "destination": "https://shoko.dev/:path*",
+      "destination": "https://shoko.dev/$1",
       "permanent": true
     }
   ],
