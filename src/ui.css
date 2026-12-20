@@ -1256,3 +1256,23 @@ section[id] {
   line-height: 1.8;
   white-space: nowrap;
 }
+
+/* 議ins 本人確認済みバッジ: official artwork at its own 220x60 ratio */
+.giins-badge {
+  display: inline-block;
+  line-height: 0;
+  border-radius: 12px;
+}
+.giins-badge img {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+}
+.home-hero__badge,
+.profile-badge {
+  margin-top: var(--space-3);
+}
+.profile-badge {
+  display: table;
+}
