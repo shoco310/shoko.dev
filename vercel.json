@@ -7,6 +7,19 @@
   "regions": [
     "hnd1"
   ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shoko-dev.vercel.app"
+        }
+      ],
+      "destination": "https://shoko.dev/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

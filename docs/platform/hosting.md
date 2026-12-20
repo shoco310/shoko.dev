@@ -121,7 +121,7 @@ secret key（RLS を無視できる鍵）は、投稿受付の関数だけで使
 - `/assets/*` には長期キャッシュを設定する（Vite のファイル名にはハッシュが付くため安全）
 - **書き換えルール（rewrites）はまだ入れない**。今はハッシュ URL なので必要がなく、GitHub Pages と同じ挙動を保つため
 
-GitHub Pages 用のワークフロー（`deploy.yml`）と `public/CNAME` は、**DNS を切り替えて Vercel の安定稼働を確認するまで残します**（切り戻しのため）。
+GitHub Pages 用のワークフロー（`deploy.yml`）と `public/CNAME` は、DNS を切り替えて Vercel の安定稼働を確認するまで残していました（切り戻しのため）。2026-12-20 に削除し、GitHub Pages を停止しました。あわせて `shoko-dev.vercel.app` へのアクセスは `shoko.dev` に転送しています（`vercel.json` の `redirects`）。
 
 ---
 
@@ -142,7 +142,7 @@ GitHub Pages 用のワークフロー（`deploy.yml`）と `public/CNAME` は、
 | 5 | DNS の TTL を短くする（例：300秒）。1日待つ | ご本人 | なし |
 | 6 | **（事前に確認をいただいてから）** A レコードと `www` の CNAME を、Vercel が表示した値に変える | **ご本人の承認が必要** | **本番が切り替わる** |
 | 7 | HTTPS 証明書の発行、表示、既存のハッシュ URL、SNS のシェア表示を確認する | 開発 | — |
-| 8 | 1〜2週間、安定して動いていることを確認したら、`deploy.yml` を止めて `public/CNAME` を削除し、GitHub Pages を無効にする | 開発（確認のうえ） | なし |
+| 8 | 1〜2週間、安定して動いていることを確認したら、`deploy.yml` を止めて `public/CNAME` を削除し、GitHub Pages を無効にする（**2026-12-20 実施**） | 開発（確認のうえ） | なし |
 | 9 | **M-2: パス形式の URL に移行する**（下記） | 開発 | ハッシュ URL は自動で置き換わる |
 
 **切り戻し:** 手順6のあと問題が起きたら、DNS を GitHub Pages の値（A: 185.199.108.153 / .109 / .110 / .111、www: `shoco310.github.io`）に戻します。手順8までは GitHub Pages 側もそのまま動かしておきます。
