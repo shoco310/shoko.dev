@@ -1,155 +1,23 @@
 [
   {
-    "slug": "2026-06-17-first-publish",
-    "change_date": "2026-06-17",
+    "slug": "2026-12-20-change-v9c0",
+    "change_date": "2026-12-20",
     "policy_slugs": [
       "education",
       "work",
       "childcare",
       "civic"
     ],
-    "summary": "4つの政策を公開しました。",
-    "reason": null,
+    "summary": "公開用の政策を4分野・10施策に整理し、各政策の概要と本人が取り組む理由を更新しました。",
+    "reason": "調査・検討テーマと公開政策を区別し、子どもの学び、大人のキャリア形成、仕事と暮らしの両立・孤立防止、市民参加と行政改革について、地域の課題と本人の経験を踏まえた取り組みを明確にするため。",
     "evidence": [],
     "diffs": [],
     "related_issues": [],
     "commits": [
-      "d96ed76"
+      "1c15a80",
+      "7cfdd33"
     ],
     "corrects": null,
-    "published_at": "2026-11-20T08:54:12.863892+00:00"
-  },
-  {
-    "slug": "2026-09-26-detail-pages",
-    "change_date": "2026-09-26",
-    "policy_slugs": [
-      "education",
-      "work",
-      "childcare",
-      "civic"
-    ],
-    "summary": "政策ごとの詳細ページを新しく作り、背景・具体的な取り組み・必要な理由を掲載しました。",
-    "reason": null,
-    "evidence": [],
-    "diffs": [],
-    "related_issues": [],
-    "commits": [
-      "7ecad88"
-    ],
-    "corrects": null,
-    "published_at": "2026-11-20T08:54:12.863892+00:00"
-  },
-  {
-    "slug": "2026-09-27-research-data",
-    "change_date": "2026-09-27",
-    "policy_slugs": [
-      "education",
-      "work",
-      "childcare",
-      "civic"
-    ],
-    "summary": "「数字で見る宇部の現状」「調査結果から考えられること」「市民の声」「関連資料・出典」を追加しました。取り組みに付けていた表示と、一部の見出しも改めました。",
-    "reason": "宇部市の計画書・アンケート調査などの公式資料を確認し、出典を確認できたデータだけを掲載するためです。あわせて、調査の対象や母数の書き方を正確にし、「関連する既存制度あり」の表示が政策の進め方まで決めているように読めないよう表現を改めました。",
-    "evidence": [
-      {
-        "url": "https://www.city.ube.yamaguchi.jp/_res/projects/default_project/_page_/001/007/034/vision202503.pdf",
-        "label": "宇部市人口ビジョン【改訂版】（令和7年3月）"
-      },
-      {
-        "url": "https://www.city.ube.yamaguchi.jp/_res/projects/default_project/_page_/001/023/097/ubeshikodomokeikaku.pdf",
-        "label": "宇部市こども計画（令和7年3月）"
-      },
-      {
-        "url": "https://www.city.ube.yamaguchi.jp/_res/projects/default_project/_page_/001/005/423/9gaiyou.pdf",
-        "label": "第9期宇部市高齢者福祉計画【概要版】（令和6年3月）"
-      },
-      {
-        "url": "https://www.city.ube.yamaguchi.jp/_res/projects/default_project/_page_/001/023/525/2024-zenntai.pdf",
-        "label": "令和6年度 学童保育クラブ利用者アンケート結果（全体集計）"
-      },
-      {
-        "label": "宇部市のパブリックコメント実施結果（人口ビジョン・総合戦略の改訂素案）"
-      }
-    ],
-    "diffs": [
-      {
-        "after": "「関連する既存制度あり」（関係する制度が確認できた取り組みだけに表示）",
-        "label": "取り組みに付ける表示",
-        "before": "「既存制度の拡充」／「既存制度との関係を確認中」"
-      },
-      {
-        "after": "関連制度：…",
-        "label": "関連制度の書き方",
-        "before": "該当する既存制度：…"
-      },
-      {
-        "after": "（「なぜ、この政策が必要なのか」と「調査結果から考えられること」に整理）",
-        "label": "見出し",
-        "before": "既存制度と改善を検討する点"
-      }
-    ],
-    "related_issues": [],
-    "commits": [
-      "708e835",
-      "72ada07"
-    ],
-    "corrects": null,
-    "published_at": "2026-11-20T08:54:12.863892+00:00"
-  },
-  {
-    "slug": "2026-11-27-change-walk",
-    "change_date": "2026-11-27",
-    "policy_slugs": [
-      "civic"
-    ],
-    "summary": "市政運営の基本姿勢（見える・参加できる・改善する）を追加し、「02 予算、事業進捗、政策成果の可視化」に効果検証と改善の考え方を追記しました。",
-    "reason": "明性・市民参加・データに基づく改善を、すべての政策に共通する市政運営の基本姿勢として明確にするためです。",
-    "evidence": [],
-    "diffs": [],
-    "related_issues": [],
-    "commits": [
-      "78a51e5"
-    ],
-    "corrects": null,
-    "published_at": "2026-11-27T01:20:23.214349+00:00"
-  },
-  {
-    "slug": "2026-12-17-change-husc",
-    "change_date": "2026-12-17",
-    "policy_slugs": [
-      "education",
-      "work",
-      "childcare",
-      "civic"
-    ],
-    "summary": "リーフレット・V2MOMとの共通定義に合わせて、政策の名称・テーマ・本文・重点テーマ・対象を更新しました。03の名称を「女性・少子化・子育て支援」から「子育て・暮らしの支援」に変更し、公共交通を04から03に移しました。「市政への基本姿勢（見える・参加できる・改善し続ける）」を、04だけでなくすべての政策に共通する姿勢として位置づけました。あわせて、各政策の背景説明と重点テーマの説明文を更新しました。",
-    "reason": "2026年12月17日に整理したリーフレットとV2MOMの定義に、Webサイトの表記を揃えるためです。",
-    "evidence": [],
-    "diffs": [],
-    "related_issues": [],
-    "commits": [
-      "003c2f2",
-      "65abaa0",
-      "f968f96"
-    ],
-    "corrects": null,
-    "published_at": "2026-12-17T02:24:13.601685+00:00"
-  },
-  {
-    "slug": "2026-12-17-change-jvuh",
-    "change_date": "2026-12-17",
-    "policy_slugs": [
-      "civic"
-    ],
-    "summary": "市政運営の基本姿勢（見える・参加できる・改善する）を追加し、「02 予算、事業進捗、政策成果の可視化」に効果検証と改善の考え方を追記しました。",
-    "reason": "透明性・市民参加・データに基づく改善を、すべての政策に共通する市政運営の基本姿勢として明確にするためです。",
-    "evidence": [],
-    "diffs": [],
-    "related_issues": [],
-    "commits": [
-      "78a51e5"
-    ],
-    "corrects": "8ef7290d-42a1-4f34-8c75-1a13fab804aa",
-    "published_at": "2026-12-17T04:51:07.730763+00:00"
+    "published_at": "2026-12-20T09:29:44.980844+00:00"
   }
 ]
