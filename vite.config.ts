@@ -48,12 +48,39 @@ function devApi(): Plugin {
   }
 }
 
+/**
+ * Build only: the public pages load supabase-js lazily (src/lib/
+ * publicSupabase.ts), so the browser used to discover that chunk only after
+ * main.js had run, and the events/reports data arrived seconds late on slow
+ * phones. Preload it from index.html so it downloads alongside main.js.
+ */
+function preloadSupabase(): Plugin {
+  return {
+    name: 'preload-supabase',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        if (!ctx.bundle || !ctx.filename.endsWith('/index.html') || ctx.filename.includes('/admin/')) return html
+        const chunk = Object.values(ctx.bundle).find(
+          c => c.type === 'chunk' && c.isDynamicEntry && (c.facadeModuleId ?? '').includes('@supabase/supabase-js'),
+        )
+        if (!chunk) return html
+        return {
+          html,
+          tags: [{ tag: 'link', attrs: { rel: 'modulepreload', crossorigin: true, href: `/${chunk.fileName}` }, injectTo: 'head' }],
+        }
+      },
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   // Expose server-only variables (no VITE_ prefix) to the dev API handlers.
   Object.assign(process.env, loadEnv(mode, process.cwd(), ''))
 
   return {
-    plugins: [react(), devApi()],
+    plugins: [react(), devApi(), preloadSupabase()],
     build: {
       rollupOptions: {
         input: {
