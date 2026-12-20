@@ -65,8 +65,8 @@ export default function Hero() {
           <img
             src="/images/hero-profile-waist-up.webp"
             alt="さとうしょうこ"
-            width={1134}
-            height={1390}
+            width={1133}
+            height={1388}
             fetchPriority="high"
             decoding="async"
           />
