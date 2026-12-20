@@ -35,8 +35,11 @@
 
   --header-h: 64px;
 
-  --font-jp: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
-    "Yu Gothic", sans-serif;
+  /* Device fonts (no Japanese web font): iPhone/Mac Hiragino, Android Noto
+     Sans CJK, Windows BIZ UDPGothic or Meiryo. Yu Gothic is left out: its
+     regular weight renders too thin on Windows. */
+  --font-jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Noto Sans CJK JP", "BIZ UDPGothic", Meiryo, sans-serif;
   --font-en: "Inter", var(--font-jp);
 
   --gutter: 24px;
