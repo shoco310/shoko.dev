@@ -2133,3 +2133,92 @@ a.profile-award:hover {
 .policy-detail__section .policy-detail__initiatives + .policy-detail__data-source-note {
   margin-top: var(--space-3);
 }
+
+/* ===== Policy page: なぜ私が取り組むのか and 調査・検討中のテーマ ===== */
+/* The candidate's own words: set apart with a pink rule, like a quote. */
+.policy-detail__section .policy-detail__reason {
+  margin: 0;
+  padding: var(--space-2) 0 var(--space-2) var(--space-3);
+  border-left: 3px solid var(--pink);
+  line-height: 1.9;
+  color: var(--ink);
+}
+/* Research themes: closed by default and quieter than the 施策. The heading,
+   count and open/close icon stay visible. */
+.policy-themes__details {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  background: #fafafa;
+}
+.policy-themes__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-3);
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+.policy-themes__summary::-webkit-details-marker {
+  display: none;
+}
+.policy-themes__summary:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 2px;
+}
+.policy-themes .policy-themes__summary .policy-detail__heading {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--fs-h3);
+  color: #4b5563;
+}
+.policy-themes__icon {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-right: 2px solid var(--gray);
+  border-bottom: 2px solid var(--gray);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.15s;
+}
+.policy-themes__details[open] .policy-themes__icon {
+  transform: translateY(2px) rotate(-135deg);
+}
+.policy-themes__body {
+  padding: 0 var(--space-3) var(--space-3);
+}
+.policy-themes__note {
+  margin: 0 0 var(--space-1);
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--gray);
+}
+.policy-themes__note + .policy-themes__note {
+  margin-bottom: var(--space-3);
+}
+.policy-themes__count {
+  white-space: nowrap;
+}
+/* Inside: grey numbers and badges, so nothing competes with the 施策. */
+.policy-themes .policy-detail__initiative-num {
+  font-size: 1.25rem;
+  color: var(--gray);
+}
+.policy-themes .policy-detail__initiatives h3 {
+  font-size: 1rem;
+  color: #374151;
+}
+.policy-themes .status-badge--existing {
+  border-color: var(--line-soft);
+  color: #4b5563;
+  background: var(--white);
+}
+@media (prefers-reduced-motion: reduce) {
+  .policy-themes__icon {
+    transition: none;
+  }
+}
