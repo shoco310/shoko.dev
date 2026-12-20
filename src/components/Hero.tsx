@@ -2,6 +2,7 @@ import { voiceEnabled, volunteerEnabled } from '../data/features'
 import { routeHref } from '../router'
 import { associationFormUrl, lineUrl } from '../data/social'
 import { ButtonLink } from './ui'
+import GiinsBadge from './GiinsBadge'
 
 /**
  * Top-page main visual: copy, name, short introduction and the two ways to
@@ -56,6 +57,7 @@ export default function Hero() {
               私について
             </ButtonLink>
           </p>
+          <GiinsBadge className="home-hero__badge" />
         </div>
 
         <figure className="home-hero__photo">

@@ -1,3 +1,5 @@
+import GiinsBadge from './GiinsBadge'
+
 export default function ProfileSection() {
   return (
     <section id="profile" className="section section--roomy">
@@ -57,6 +59,7 @@ export default function ProfileSection() {
                   </span>
                 </span>
               </a>
+              <GiinsBadge className="profile-badge" />
             </div>
           </div>
         </div>
