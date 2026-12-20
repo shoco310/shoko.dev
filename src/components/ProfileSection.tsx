@@ -1,4 +1,4 @@
-import GiinsBadge from './GiinsBadge'
+import GiinsLink from './GiinsLink'
 
 export default function ProfileSection() {
   return (
@@ -59,7 +59,7 @@ export default function ProfileSection() {
                   </span>
                 </span>
               </a>
-              <GiinsBadge className="profile-badge" />
+              <GiinsLink className="profile-giins" />
             </div>
           </div>
         </div>
