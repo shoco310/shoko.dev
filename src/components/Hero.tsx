@@ -6,7 +6,8 @@ import GiinsLink from './GiinsLink'
 
 /**
  * Top-page main visual: copy, name, short introduction and the two ways to
- * take part on the left; a modest photo on the right. SNS links live in
+ * take part on the left; a cut-out waist-up photo on the right, standing on
+ * the bottom edge of the section over a faint pink wash (CSS only). SNS links live in
  * the footer.
  */
 export default function Hero() {
@@ -62,10 +63,10 @@ export default function Hero() {
 
         <figure className="home-hero__photo">
           <img
-            src="/images/hero-main-1000.jpg"
+            src="/images/hero-profile-waist-up.webp"
             alt="さとうしょうこ"
-            width={1000}
-            height={562}
+            width={1133}
+            height={1388}
             fetchPriority="high"
             decoding="async"
           />
