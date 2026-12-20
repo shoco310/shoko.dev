@@ -121,7 +121,7 @@ function clip(text: string, max = 120) {
 export function policyMeta(policy: Policy): PageMeta {
   return {
     title: policy.name,
-    description: clip(`${policy.tagline}${policy.background[0] ?? ''}`),
+    description: clip(`${policy.tagline}${policy.summary}`),
   }
 }
 
