@@ -10,6 +10,7 @@
  */
 import { policies, type Policy } from './policy'
 import { vision } from './v2mom'
+import { supportPage } from './support'
 
 export const SITE_NAME = 'さとうしょうこ'
 export const SITE_URL = 'https://shoko.dev'
@@ -26,6 +27,7 @@ export type StaticPageName =
   | 'privacy'
   | 'voice'
   | 'join'
+  | 'support'
   | 'issues'
   | 'changes'
   | 'events'
@@ -84,6 +86,10 @@ export const staticPages: Record<StaticPageName, PageMeta> = {
     description:
       '宇部の未来を、一緒につくりませんか？地域の課題を知り、政策を考え、日々の活動を支えてくださるボランティアを募集しています。',
     flag: 'volunteer',
+  },
+  support: {
+    title: '活動を応援する',
+    description: supportPage.lead[0],
   },
   issues: {
     title: '市民の声',

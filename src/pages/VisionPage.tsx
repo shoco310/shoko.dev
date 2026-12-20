@@ -9,7 +9,6 @@ import {
   measures,
   measuresNote,
   measuresPeriod,
-  methods,
   obstacles,
   principles,
   process,
@@ -18,13 +17,15 @@ import {
   vision,
   voiceDefinition,
 } from '../data/v2mom'
-import { policies } from '../data/policy'
+import { civicStance, civicStanceLead, policies, policyDefinitionUpdated, themesNote } from '../data/policy'
+import { researchAsOf } from '../data/research'
 import { formatJaDate, jumpTo as jump } from '../lib/inPage'
 
 /**
- * V2MOM 2027: Vision, Values, Methods, Obstacles, Measures — in the order the
- * manuscript asks for. Methods only introduces the four policies; their
- * details live on /policies and the policy pages.
+ * V2MOM 2027, in the order of the 2026-12-17 update: 理念 → 3つのステップ
+ * (Values) → 4つの重点政策 (Methods) → 市政への基本姿勢 → Obstacles・Measures
+ * → 調査・更新状況 → 市民の声. Methods only introduces the four policies;
+ * their details live on /policies and the policy pages.
  */
 export default function VisionPage() {
   return (
@@ -41,10 +42,12 @@ export default function VisionPage() {
         <nav aria-label="このページの内容" className="toc">
           <ol>
             <li><a href="#vision" onClick={jump('vision')}>Vision｜目指す未来</a></li>
-            <li><a href="#values" onClick={jump('values')}>Values｜3つの価値観</a></li>
+            <li><a href="#values" onClick={jump('values')}>Values｜すべての政策に共通する3つのステップ</a></li>
             <li><a href="#methods" onClick={jump('methods')}>Methods｜4つの重点政策</a></li>
+            <li><a href="#stance" onClick={jump('stance')}>市政への基本姿勢</a></li>
             <li><a href="#obstacles" onClick={jump('obstacles')}>Obstacles｜向き合う障壁</a></li>
             <li><a href="#measures" onClick={jump('measures')}>Measures｜成果の測り方</a></li>
+            <li><a href="#status" onClick={jump('status')}>調査・更新状況</a></li>
           </ol>
         </nav>
       </div>
@@ -56,26 +59,29 @@ export default function VisionPage() {
           <br />
           <span>{vision.subtitle}</span>
         </p>
-        <p className="v2mom-text">{vision.body}</p>
+        {vision.lead.map(t => (
+          <p key={t} className="v2mom-text">{t}</p>
+        ))}
         <p className="v2mom-emphasis">{vision.emphasis}</p>
+        <p className="v2mom-text">{vision.body}</p>
       </Section>
 
       <Section id="values" tone="surface" width="narrow" labelledBy="values-h">
         <SectionHeading
           id="values-h"
           kicker="Values"
-          title="社会に対して大切にする3つの価値観"
-          lead={`${values.map(v => v.verb).join(' → ')} の3段階を、すべての政策に通します。`}
+          title="すべての政策に共通する3つのステップ"
+          lead={`${values.map(v => v.verb).join(' → ')} の3つのステップを、すべての政策に通します。`}
         />
         <ol className="v2mom-values">
           {values.map((v, i) => (
             <li key={v.verb} className="v2mom-value">
               <p className="v2mom-value__step">
-                <span aria-hidden="true">{i + 1}</span>
+                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 {v.verb}
               </p>
-              <h3 className="v2mom-value__title">{v.title}</h3>
-              <p>{v.body}</p>
+              <h3 className="v2mom-value__title">{v.body}</h3>
+              <p>{v.detail}</p>
               <p className="v2mom-value__question">
                 <strong>政策判断の問い</strong>
                 {v.question}
@@ -93,20 +99,18 @@ export default function VisionPage() {
           action={<ButtonLink href={routeHref({ name: 'policies' })} variant="text">4つの政策を比べる</ButtonLink>}
         />
         <ul className="v2mom-methods">
-          {methods.map(m => {
-            const p = policies.find(x => x.slug === m.slug)
-            return (
-              <li key={m.slug}>
-                <a href={routeHref({ name: 'policy', slug: m.slug })} className="v2mom-method">
-                  <span className="v2mom-method__num" aria-hidden="true">{p?.number}</span>
-                  <span className="v2mom-method__field">{m.field}</span>
-                  <span className="v2mom-method__aim">{m.aim}</span>
-                  <span className="v2mom-method__desc">{m.description}</span>
-                </a>
-              </li>
-            )
-          })}
+          {policies.map(p => (
+            <li key={p.slug}>
+              <a href={routeHref({ name: 'policy', slug: p.slug })} className="v2mom-method">
+                <span className="v2mom-method__num" aria-hidden="true">{p.number}</span>
+                <span className="v2mom-method__field">{p.name}</span>
+                <span className="v2mom-method__aim">{p.tagline}</span>
+                <span className="v2mom-method__desc">{p.summary}</span>
+              </a>
+            </li>
+          ))}
         </ul>
+        <p className="v2mom-note">{themesNote}</p>
         <div className="v2mom-principles">
           <h3>横断する行動原則</h3>
           <ol>
@@ -137,7 +141,24 @@ export default function VisionPage() {
         </div>
       </Section>
 
-      <Section id="obstacles" tone="surface" width="narrow" labelledBy="obstacles-h">
+      <Section id="stance" tone="surface" width="narrow" labelledBy="stance-h">
+        <SectionHeading
+          id="stance-h"
+          kicker="Stance"
+          title="市政への基本姿勢"
+          lead={civicStanceLead}
+        />
+        <dl className="v2mom-obstacles civic-stance">
+          {civicStance.map(c => (
+            <div key={c.title}>
+              <dt>{c.title}</dt>
+              <dd>{c.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="obstacles" width="narrow" labelledBy="obstacles-h">
         <SectionHeading
           id="obstacles-h"
           kicker="Obstacles"
@@ -154,7 +175,7 @@ export default function VisionPage() {
         </dl>
       </Section>
 
-      <Section id="measures" width="narrow" labelledBy="measures-h">
+      <Section id="measures" tone="surface" width="narrow" labelledBy="measures-h">
         <SectionHeading id="measures-h" kicker="Measures" title="成果の測り方" />
         <h3 className="v2mom-h3">3層で測定する</h3>
         <dl className="v2mom-layers">
@@ -210,7 +231,7 @@ export default function VisionPage() {
             ))}
           </ul>
         </details>
-        <h3 className="v2mom-h3">市政運営の基本姿勢についての指標（検討中）</h3>
+        <h3 className="v2mom-h3">市政への基本姿勢についての指標（検討中）</h3>
         <p className="v2mom-candidates-lead">
           透明性・市民参加・データ活用の成果を確かめるため、次の指標を検討しています。新しい目標値はまだ設定していません。指標の定義と計測方法を整理してから設定します。
         </p>
@@ -252,6 +273,28 @@ export default function VisionPage() {
             ))}
           </ul>
         </details>
+      </Section>
+
+      <Section id="status" width="narrow" labelledBy="status-h">
+        <SectionHeading id="status-h" kicker="Status" title="調査・更新状況" />
+        <dl className="v2mom-layers">
+          <div>
+            <dt>最終更新日</dt>
+            <dd>{formatJaDate(policyDefinitionUpdated)}</dd>
+          </div>
+          <div>
+            <dt>政策調査</dt>
+            <dd>
+              {formatJaDate(researchAsOf)}時点。調査の進み具合は<a href={routeHref({ name: 'research' })}>政策調査</a>のページにまとめています。
+            </dd>
+          </div>
+          <div>
+            <dt>変更履歴</dt>
+            <dd>
+              政策の変更内容と理由は<a href={routeHref({ name: 'changes' })}>政策の変更履歴</a>に記録しています。
+            </dd>
+          </div>
+        </dl>
       </Section>
 
       <Section tone="surface" width="narrow">

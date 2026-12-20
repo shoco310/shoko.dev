@@ -107,7 +107,7 @@
   {
     "slug": "2026-07-22-report-hu8g",
     "kind": "instagram",
-    "title": "出版記念トークセッションを宇部で開催！ライブ配信は382名が視聴",
+    "title": "FMきらら「UBE NEXT」｜出版記念トークセッションを宇部で開催！ライブ配信は382名が視聴",
     "report_date": "2026-07-22",
     "summary": "蜂須賀大貴さんをお迎えした出版記念トークセッションとFMきららへの出演が無事終了しました。ライブ配信では382名の方にご視聴いただき、宇部から学びと交流の機会を届けることができました。",
     "body": null,
@@ -117,12 +117,12 @@
     "event_id": null,
     "category": "media",
     "published_at": "2026-11-20T15:12:08.548945+00:00",
-    "updated_at": "2026-11-20T15:12:08.548945+00:00"
+    "updated_at": "2026-11-28T04:09:08.334879+00:00"
   },
   {
     "slug": "2026-08-26-report-miey",
     "kind": "instagram",
-    "title": "FMきらら「UBE NEXT」地元宇部でAI事業に挑戦する森岡さんを紹介",
+    "title": "FMきらら「UBE NEXT」第2回｜地元宇部でAI事業に挑戦する森岡さんを紹介",
     "report_date": "2026-08-26",
     "summary": "FMきららのラジオ番組「UBE NEXT」に、AIを活用して企業の業務改善を支援する森岡さんをお迎えしました。地元宇部に戻って仕事をすることを選んだ理由や、地域での新たな挑戦についてお話を伺いました。",
     "body": null,
@@ -132,12 +132,12 @@
     "event_id": null,
     "category": "media",
     "published_at": "2026-11-20T15:14:52.642567+00:00",
-    "updated_at": "2026-11-20T15:14:52.642567+00:00"
+    "updated_at": "2026-11-28T04:07:40.294435+00:00"
   },
   {
     "slug": "2026-09-30-report-gkoo",
     "kind": "report",
-    "title": "FMきらら「UBE NEXT」SAKABA REASONのしゅーいちさんが出演",
+    "title": "FMきらら「UBE NEXT」第3回｜SAKABA REASONのしゅーいちさんが出演",
     "report_date": "2026-09-30",
     "summary": "FMきらら「UBE NEXT」第3回に、SAKABA REASONのしゅーいちさんをお迎えしました。宇部から外へ挑戦する若者を応援しながら、いつか戻ってきたいと思えるまちをつくるための活動や想いについて伺いました。",
     "body": null,
@@ -147,7 +147,7 @@
     "event_id": null,
     "category": "media",
     "published_at": "2026-11-20T15:16:58.532756+00:00",
-    "updated_at": "2026-11-20T15:32:21.240252+00:00"
+    "updated_at": "2026-11-28T04:07:32.107705+00:00"
   },
   {
     "slug": "2026-10-28-report-1n8e",
@@ -208,5 +208,20 @@
     "category": "community",
     "published_at": "2026-11-20T15:30:32.600555+00:00",
     "updated_at": "2026-11-20T15:30:32.600555+00:00"
+  },
+  {
+    "slug": "2026-11-25-report-s2u4",
+    "kind": "instagram",
+    "title": "FMきらら「UBE NEXT」第5回｜宇部の夜を彩る、光とアートの舞台裏",
+    "report_date": "2026-11-25",
+    "summary": "FMきらら「UBE NEXT RADIO」の第5回放送では、藤津俊和さんをゲストにお迎えしました。\n\n約20年にわたるイルミネーション制作の経験や、TOKIWAナイトミュージアム2026の制作の裏側、作品に込めた想いについてお話を伺いました。\n\nイベントの集客や来場者の満足度だけでなく、主催者の課題を解決することの重要性や、音響・照明、観光、広告・PRなど、異なる分野での経験を掛け合わせることで生まれる価値について、私自身も多くの学びを得る機会となりました。",
+    "body": null,
+    "photo_url": "https://zdwuobtgugsqyohdwydg.supabase.co/storage/v1/object/public/public-media/reports/2026-11-28-297adc65-eeb2-41f5-a26e-4ce183064b66.jpg",
+    "photo_alt": "ラジオ出演中の藤津さん",
+    "external_url": "https://www.instagram.com/p/DgKih-yS6yO/",
+    "event_id": "0d86504a-028a-42f5-86ea-1f2ec391a822",
+    "category": "media",
+    "published_at": "2026-11-28T04:06:12.736031+00:00",
+    "updated_at": "2026-11-28T04:06:12.736031+00:00"
   }
 ]

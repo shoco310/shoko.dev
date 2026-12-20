@@ -3,6 +3,8 @@
  * docs/research/ (summary.md, README.md) — every item here must match a
  * statement there. Do not mark something 'confirmed' unless the research
  * docs record it as confirmed against a primary source (✅).
+ * Groups follow the 2026-12-17 policy classification: public transport is
+ * under 03 (childcare = 子育て・暮らしの支援).
  */
 export type ResearchStatus = 'confirmed' | 'next' | 'open'
 
@@ -98,6 +100,10 @@ export const researchGroups: ResearchGroup[] = [
         title: '学童保育クラブアンケートの自由記述',
         detail: '自由記述は各クラブに個別に提供されており、市全体の傾向は公開されていません。',
       },
+      {
+        status: 'open',
+        title: '公共交通の地区ごとの困りごと',
+      },
     ],
   },
   {
@@ -113,10 +119,6 @@ export const researchGroups: ResearchGroup[] = [
         status: 'open',
         title: 'パブリックコメントに意見が集まりにくい理由',
         detail: '制度を知らないのか、出しても変わらないと感じているのかなど、市民の方へのヒアリングが必要です。',
-      },
-      {
-        status: 'open',
-        title: '公共交通の地区ごとの困りごと',
       },
       {
         status: 'open',

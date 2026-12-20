@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { policies, type Policy } from '../data/policy'
+import { policies, policyDefinitionUpdated, themesNote, type Policy } from '../data/policy'
+import { fieldIndicators } from '../data/v2mom'
 import { SourceList } from '../components/SourceList'
 import DataCard from '../components/DataCard'
 import { routeHref } from '../router'
@@ -16,8 +17,9 @@ import { researchHref } from './ResearchPage'
 
 /**
  * One policy, in five blocks shared by all four pages:
- * 目指す未来 / 現状と課題 / 具体的な政策・提案 / 根拠となるデータや資料 /
- * 調査・検討状況, then a link to the full change history (/changes).
+ * 目指す状態（政策の背景）/ 現状と課題（既存の行政施策）/ 重点的に取り組むテーマ（具体的な提案・
+ * 実現に向けた課題）/ 根拠となるデータや資料 / 調査・検討状況（評価指標・
+ * 更新日）, then a link to the full change history (/changes).
  * The text itself comes unchanged from
  * src/data/policy.ts; only the order and block headings are shared.
  */
@@ -31,11 +33,12 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
       policy.issuesEvidence.considerations.length > 0 ||
       policy.issuesEvidence.analysisGaps.length > 0)
   const hasResearch = researchGroups.some(g => g.policySlug === policy.slug)
+  const indicator = fieldIndicators.find(f => f.slug === policy.slug)
 
   const blocks = [
-    { id: 'future', title: '目指す未来' },
+    { id: 'future', title: '目指す状態' },
     { id: 'current', title: '現状と課題' },
-    { id: 'proposals', title: '具体的な政策・提案' },
+    { id: 'proposals', title: '重点的に取り組むテーマ' },
     { id: 'evidence', title: '根拠となるデータや資料' },
     { id: 'research', title: '調査・検討状況' },
   ]
@@ -82,38 +85,30 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
           </ol>
         </nav>
 
-        <Block id="future" n={1} title="目指す未来">
-          {policy.background.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-          {policy.stance && (
-            <div className="policy-detail__sub policy-stance">
-              <h3 className="policy-detail__subheading">{policy.stance.heading}</h3>
-              <p className="policy-stance__title">{policy.stance.title}</p>
-              {policy.stance.body.map((t, i) => (
-                <p key={i} className="policy-stance__body">
-                  {t}
-                </p>
-              ))}
-              <ul className="policy-stance__items">
-                {policy.stance.items.map(it => (
-                  <li key={it.label}>
-                    <span className="policy-stance__label">{it.label}</span>
-                    <span className="policy-stance__text">{it.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+        <Block id="future" n={1} title="目指す状態">
+          <p className="policy-detail__summary">{policy.summary}</p>
+          <p className="policy-detail__target">
+            <strong>対象：</strong>
+            {policy.target}
+          </p>
+          <div className="policy-detail__sub">
+            <h3 className="policy-detail__subheading">政策の背景</h3>
+            {policy.background.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
         </Block>
 
         <Block id="current" n={2} title="現状と課題">
           {policy.challenges.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
-          {policy.existingSystems.map((p, i) => (
-            <p key={`es-${i}`}>{p}</p>
-          ))}
+          <div className="policy-detail__sub">
+            <h3 className="policy-detail__subheading">既存の行政施策</h3>
+            {policy.existingSystems.map((p, i) => (
+              <p key={`es-${i}`}>{p}</p>
+            ))}
+          </div>
           {hasVoice && (
             <div className="policy-detail__sub">
               <h3 className="policy-detail__subheading">市民の声</h3>
@@ -135,7 +130,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
           )}
         </Block>
 
-        <Block id="proposals" n={3} title="具体的な政策・提案">
+        <Block id="proposals" n={3} title="重点的に取り組むテーマ">
           <ol className="policy-detail__initiatives">
             {policy.initiatives.map((item, i) => (
               <li key={item.title}>
@@ -148,6 +143,9 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
                 </div>
                 <div className="policy-detail__initiative-right">
                   <p>{item.desc}</p>
+                  {item.status !== 'existing' && (
+                    <p className="policy-detail__status-note">既存施策・関連制度を調査中</p>
+                  )}
                   {item.status === 'existing' && item.statusNote && (
                     <p className="policy-detail__status-note">
                       関連制度：{item.statusNote}
@@ -165,6 +163,17 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
               </li>
             ))}
           </ol>
+          <p className="policy-detail__data-source-note">{themesNote}</p>
+          <dl className="policy-detail__pending">
+            <div>
+              <dt>具体的な提案・検討内容</dt>
+              <dd>検討中</dd>
+            </div>
+            <div>
+              <dt>実現に向けた課題</dt>
+              <dd>調査中</dd>
+            </div>
+          </dl>
         </Block>
 
         <Block id="evidence" n={4} title="根拠となるデータや資料">
@@ -252,7 +261,17 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
               </p>
             </div>
           )}
+          {indicator && (
+            <div className="policy-detail__sub">
+              <h3 className="policy-detail__subheading">評価指標（検討中）</h3>
+              <p>
+                成果指標の候補：{indicator.body}
+                目標値は、指標の定義と計測方法を整理してから設定します。
+              </p>
+            </div>
+          )}
           {issuesEnabled && <PolicyIssues slug={policy.slug} level={3} />}
+          <p className="policy-detail__updated">最終更新日：{formatJaDate(policyDefinitionUpdated)}</p>
         </Block>
 
         <p className="policy-detail__history-link">

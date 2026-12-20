@@ -1,20 +1,12 @@
 import { useId } from 'react'
 import { useRoute, type Route } from '../router'
 import { useDisclosure } from '../lib/useDisclosure'
-import {
-  isCurrent,
-  lineOption,
-  mainNav,
-  participateOptions,
-  type NavItem,
-  type ParticipateOption,
-} from '../data/nav'
-import { IconLine } from './icons'
+import { headerActions, isCurrent, mainNav, type NavItem } from '../data/nav'
 
 /**
  * Site header: ホーム｜私について｜V2MOM・政策 ▾｜活動｜市民の声 and the
- * 「参加する」 button. On phones the five items move into the menu, while
- * 「参加する」 stays visible next to the menu button.
+ * 「参加する」(outline) and 「応援する」(filled) buttons. On phones the five
+ * items move into the menu, while both buttons stay visible next to it.
  */
 export default function Header() {
   const route = useRoute()
@@ -48,7 +40,7 @@ export default function Header() {
         </nav>
 
         <div className="site-header__actions">
-          <ParticipateMenu />
+          <HeaderActions route={route} />
           <div ref={menu.wrapperRef} className="site-header__menu">
             <button
               ref={menu.buttonRef}
@@ -125,63 +117,19 @@ function NavDropdown({ item, route }: { item: NavItem; route: Route }) {
   )
 }
 
-function ParticipateMenu() {
-  const d = useDisclosure<HTMLDivElement>()
-  const panelId = useId()
+function HeaderActions({ route }: { route: Route }) {
+  const { join, support } = headerActions
   return (
-    <div ref={d.wrapperRef} className="participate-menu">
-      <button
-        ref={d.buttonRef}
-        type="button"
-        className="btn btn--primary participate-menu__button"
-        aria-expanded={d.open}
-        aria-controls={panelId}
-        onClick={d.toggle}
-      >
-        参加する
-        <Chevron />
-      </button>
-      <div id={panelId} className="participate-menu__panel" hidden={!d.open}>
-        <ParticipateList onNavigate={() => d.close()} />
-      </div>
-    </div>
-  )
-}
-
-/** The participation choices; shared by the header button and the footer. */
-export function ParticipateList({ onNavigate }: { onNavigate?: () => void }) {
-  return (
-    <ul className="participate-list">
-      {participateOptions.map(opt => (
-        <li key={opt.href}>
-          <OptionLink opt={opt} onNavigate={onNavigate} />
-        </li>
-      ))}
-      <li className="participate-list__line">
-        <a href={lineOption.href} target="_blank" rel="noopener noreferrer" onClick={onNavigate}>
-          <IconLine size={18} />
-          {lineOption.label}
-          <span className="visually-hidden">（外部サイト）</span>
+    <>
+      {join && (
+        <a href={join.href} className="btn header-cta header-cta--outline" aria-current={isCurrent(join, route) ? 'page' : undefined}>
+          {join.label}
         </a>
-      </li>
-    </ul>
-  )
-}
-
-function OptionLink({ opt, onNavigate }: { opt: ParticipateOption; onNavigate?: () => void }) {
-  return (
-    <a
-      href={opt.href}
-      className="participate-list__option"
-      onClick={onNavigate}
-      {...(opt.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-    >
-      <span className="participate-list__label">
-        {opt.label}
-        <span aria-hidden="true"> →</span>
-      </span>
-      <span className="participate-list__desc">{opt.description}</span>
-    </a>
+      )}
+      <a href={support.href} className="btn header-cta header-cta--fill" aria-current={isCurrent(support, route) ? 'page' : undefined}>
+        {support.label}
+      </a>
+    </>
   )
 }
 

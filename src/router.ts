@@ -29,6 +29,7 @@ export type Route =
   | { name: 'privacy' }
   | { name: 'voice' }
   | { name: 'join' }
+  | { name: 'support' }
   | { name: 'issues' }
   | { name: 'changes' }
   | { name: 'events' }
@@ -104,6 +105,7 @@ function parsePath(path: string): Route {
     case 'privacy':
     case 'voice':
     case 'join':
+    case 'support':
       return second ? { name: 'notFound' } : { name: first }
     default:
       return { name: 'notFound' }
@@ -143,7 +145,8 @@ export function legacyAnchorTarget(
     case 'profile':
       return { route: { name: 'profile' } }
     case 'support':
-      return flags.volunteerEnabled ? { route: { name: 'join' } } : { anchor: 'contact' }
+      // The old top-page 応援 section; /support is its page now.
+      return { route: { name: 'support' } }
     case 'participate':
       return { anchor: 'take-part' }
     case 'events':

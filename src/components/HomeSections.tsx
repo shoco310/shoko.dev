@@ -14,7 +14,7 @@ import { routeHref } from '../router'
  * Wording comes from the V2MOM and policy data as it is.
  */
 
-/** VISION: Vision line and 知る・選ぶ・実現する in three columns */
+/** VISION: Vision line and the three steps 知る・選ぶ・実現する, as on the leaflet */
 export function VisionTeaser() {
   return (
     <Section id="vision-summary" labelledBy="home-vision-h">
@@ -40,8 +40,8 @@ export function VisionTeaser() {
           <li key={v.verb}>
             <span className="columns-3__num">{String(i + 1).padStart(2, '0')}</span>
             <strong className="columns-3__title">{v.verb}</strong>
-            <span className="columns-3__sub">{v.title}</span>
-            <span className="columns-3__text">{v.body}</span>
+            <span className="columns-3__sub">{v.body}</span>
+            <span className="columns-3__text">{v.detail}</span>
           </li>
         ))}
       </ol>

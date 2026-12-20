@@ -35,8 +35,11 @@
 
   --header-h: 64px;
 
-  --font-jp: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN",
-    "Yu Gothic", sans-serif;
+  /* Device fonts (no Japanese web font): iPhone/Mac Hiragino, Android Noto
+     Sans CJK, Windows BIZ UDPGothic or Meiryo. Yu Gothic is left out: its
+     regular weight renders too thin on Windows. */
+  --font-jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Noto Sans CJK JP", "BIZ UDPGothic", Meiryo, sans-serif;
   --font-en: "Inter", var(--font-jp);
 
   --gutter: 24px;
@@ -2658,6 +2661,53 @@ button {
 }
 .change__commits a {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.change__correction {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--gray-light);
+  border-radius: var(--radius-sm);
+}
+.page__body .change__correction-note,
+.change__correction-note {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+}
+.change__correction-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 0 8px;
+  border: 1px solid var(--pink-dark);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--pink-dark);
+}
+.change__correction-before summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--pink-dark);
+}
+.change__correction-before dl {
+  margin: 0 0 4px;
+  display: grid;
+  gap: 8px;
+}
+.change__correction-before dt {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.change__correction-before dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: #444;
 }
 
 /* ===== Events ===== */

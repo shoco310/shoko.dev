@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { participation } from '../data/participation'
 import PageLayout, { PageSection } from '../components/PageLayout'
 import Turnstile from '../components/Turnstile'
 import { operator } from '../data/site'
@@ -151,7 +152,7 @@ export default function VoicePage() {
     <PageLayout
       en="VOICE"
       title="困りごと・ご意見を送る"
-      lead="宇部での暮らしの中の困りごとや、政策へのご意見をお寄せください。政策づくりの参考にします。"
+      lead={participation.voice.text}
     >
       <div className="policy-detail__note page__notice">
         <p>

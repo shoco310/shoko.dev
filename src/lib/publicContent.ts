@@ -1,4 +1,4 @@
-import { PUBLIC_CHANGE_COLUMNS, rowsToChanges, type PolicyChangeRow } from '../shared/changes'
+import { PUBLIC_CHANGE_COLUMNS, foldCorrections, rowsToChanges, type PolicyChangeRow } from '../shared/changes'
 import { PUBLIC_REPORT_COLUMNS, type ReportRow } from '../shared/reports'
 import { publicClient } from './publicSupabase'
 
@@ -17,7 +17,10 @@ export async function getPublishedReport(slug: string): Promise<ReportRow | null
   return (data as unknown as ReportRow) ?? null
 }
 
-/** Published policy changes, newest first (withdrawn ones are hidden by RLS). */
+/**
+ * Published policy changes, newest first (withdrawn ones are hidden by RLS).
+ * Corrections are shown inside the record they correct (foldCorrections).
+ */
 export async function listPublishedChanges() {
   const sb = await publicClient()
   const { data, error } = await sb
@@ -26,5 +29,5 @@ export async function listPublishedChanges() {
     .order('change_date', { ascending: false })
     .order('slug', { ascending: true })
   if (error) throw error
-  return rowsToChanges((data ?? []) as PolicyChangeRow[])
+  return foldCorrections(rowsToChanges((data ?? []) as PolicyChangeRow[]))
 }

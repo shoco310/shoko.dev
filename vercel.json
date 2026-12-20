@@ -47,6 +47,10 @@
       "destination": "/p/join.html"
     },
     {
+      "source": "/support",
+      "destination": "/p/support.html"
+    },
+    {
       "source": "/issues",
       "destination": "/p/issues.html"
     },
@@ -93,6 +97,19 @@
   ],
   "regions": [
     "hnd1"
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "shoko-dev.vercel.app"
+        }
+      ],
+      "destination": "https://shoko.dev/$1",
+      "permanent": true
+    }
   ],
   "headers": [
     {

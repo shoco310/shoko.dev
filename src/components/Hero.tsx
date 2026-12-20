@@ -2,6 +2,7 @@ import { voiceEnabled, volunteerEnabled } from '../data/features'
 import { routeHref } from '../router'
 import { associationFormUrl, lineUrl } from '../data/social'
 import { ButtonLink } from './ui'
+import GiinsLink from './GiinsLink'
 
 /**
  * Top-page main visual: copy, name, short introduction and the two ways to
@@ -13,17 +14,17 @@ export default function Hero() {
     <section className="home-hero" id="top" aria-label="ファーストビュー">
       <div className="container home-hero__inner">
         <div className="home-hero__text">
-          <p className="label">宇部から、新しい挑戦を。</p>
+          <p className="label">挑戦できる宇部</p>
           <p className="home-hero__catch">
             誰もが挑戦できる宇部へ。
-            <span>「やってみたい」を、諦めなくていい街。</span>
+            <span>「やってみたい」を、諦めなくていいまち。</span>
           </p>
           <h1 className="home-hero__name">
             さとうしょうこ
             <span lang="en">Shoko Sato</span>
           </h1>
           <p className="home-hero__desc">
-            宇部で暮らす一人ひとりが、自分らしく学び、働き、子育てし、挑戦できるまちを目指して活動しています。
+            宇部で暮らす一人ひとりが、自分らしく学び、働き、子育てし、挑戦できるまちへ。
           </p>
 
           <div className="home-hero__actions">
@@ -56,6 +57,7 @@ export default function Hero() {
               私について
             </ButtonLink>
           </p>
+          <GiinsLink className="home-hero__giins" />
         </div>
 
         <figure className="home-hero__photo">

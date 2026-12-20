@@ -1,3 +1,5 @@
+import GiinsLink from './GiinsLink'
+
 export default function ProfileSection() {
   return (
     <section id="profile" className="section section--roomy">
@@ -32,8 +34,7 @@ export default function ProfileSection() {
               </p>
 
               <p>
-                技術コミュニティやイベント運営を通じて、人と人がつながり、
-                新しい挑戦が生まれる場づくりに取り組んできました。
+                人と人をつなぎ、学びや交流、新しい挑戦が生まれる場づくりに取り組んでいます。
               </p>
 
               <p>
@@ -58,6 +59,7 @@ export default function ProfileSection() {
                   </span>
                 </span>
               </a>
+              <GiinsLink className="profile-giins" />
             </div>
           </div>
         </div>

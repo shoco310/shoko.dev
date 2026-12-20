@@ -16,6 +16,7 @@ import PrivacyPage from './pages/PrivacyPage'
 import NotFoundPage from './pages/NotFoundPage'
 import VoicePage from './pages/VoicePage'
 import JoinPage from './pages/JoinPage'
+import SupportPage from './pages/SupportPage'
 import IssuesPage from './pages/IssuesPage'
 import IssueDetailPage from './pages/IssueDetailPage'
 import ChangesPage from './pages/ChangesPage'
@@ -173,6 +174,8 @@ function renderPage(route: Route, policy: Policy | undefined) {
       return voiceEnabled ? <VoicePage /> : <NotFoundPage />
     case 'join':
       return volunteerEnabled ? <JoinPage /> : <NotFoundPage />
+    case 'support':
+      return <SupportPage />
     case 'issues':
       return issuesEnabled ? <IssuesPage /> : <NotFoundPage />
     case 'changes':

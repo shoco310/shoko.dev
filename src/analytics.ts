@@ -29,11 +29,29 @@ function load() {
   }
   w.gtag('js', new Date())
   w.gtag('config', GA_ID)
-  const s = document.createElement('script')
-  s.async = true
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
-  document.head.appendChild(s)
   loaded = true
+  // gtag.js is ~180 KB. Fetch it only after the page and fonts have loaded so it does
+  // not compete with the page's own files on slow phone connections; the
+  // calls above wait in dataLayer and are sent once it arrives.
+  const inject = () => {
+    const s = document.createElement('script')
+    s.async = true
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`
+    document.head.appendChild(s)
+  }
+  // Web fonts are only requested once the page is laid out, which can be
+  // after the load event: wait two frames so they are pending, then for
+  // them (at most 4 s, so short visits are still counted).
+  const afterFonts = () => {
+    let done = false
+    const once = () => {
+      if (!done) (done = true), inject()
+    }
+    window.setTimeout(once, 4000)
+    requestAnimationFrame(() => requestAnimationFrame(() => document.fonts?.ready.then(once)))
+  }
+  if (document.readyState === 'complete') afterFonts()
+  else window.addEventListener('load', afterFonts, { once: true })
 }
 
 /** Call on every page change with whether analytics may run on that page. */
@@ -62,4 +80,14 @@ export function initAnalytics() {
   window.addEventListener('popstate', sync)
   window.addEventListener('hashchange', sync)
   sync()
+}
+
+/**
+ * Record a button or link click (e.g. the support page's CTAs). Does nothing
+ * where analytics is off (form pages) or GA has not loaded.
+ */
+export function trackClick(cta: string, page: string) {
+  const w = window as unknown as GtagWindow
+  if (!loaded || w[disableKey] || !w.gtag) return
+  w.gtag('event', 'cta_click', { cta, page })
 }
