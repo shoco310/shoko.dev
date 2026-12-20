@@ -19,19 +19,31 @@ export type ActionStatus = 'existing' | 'unconfirmed'
 
 export interface PolicyInitiative {
   /**
-   * 調査・検討中のテーマ (the 24 themes; titles are the original research
-   * names, 指示書 2026-12-20 統合版). Kept as the record of
+   * 調査・検討中のテーマ (the original 24 research themes; titles are the
+   * original research names, 指示書 2026-12-20 統合版). 23 are shown: E5 is
+   * merged into W5 on the site only (指示書 2026-12-20 学び直しの統合).
+   * Kept as the record of
    * what is being researched, shown apart from `measures` — not the public
    * policy itself, and not abolished either.
    */
   title: string
-  /** Theme description — fixed wording from the 2026-12-17 follow-up (all 24 themes) */
+  /** Theme description — fixed wording from the 2026-12-17 follow-up (W5 updated 2026-12-20) */
   desc: string
   status: ActionStatus
   /** Named related program(s)/system(s), shown only when status === 'existing' */
   statusNote?: string
   /** Official page for the program named in statusNote — only when a single, verified match exists */
   statusUrl?: string
+  /**
+   * Several related programs, each with its own official page (if any).
+   * Used instead of statusNote/statusUrl when a theme carries more than one.
+   */
+  related?: { name: string; url?: string }[]
+  /**
+   * Kept as the original research record but not shown on the site: the theme
+   * is shown as part of another theme (the slug of the policy it moved to).
+   */
+  mergedInto?: string
 }
 
 export interface DataBreakdown {
@@ -240,10 +252,13 @@ export const policies: Policy[] = [
         status: 'unconfirmed',
       },
       {
+        // E5 (原調査). Not shown since 2026-12-20: merged into work's
+        // 「学び直し・再就職・キャリア形成」. Data kept as the research record.
         title: '社会人・シニアの学び直し',
         desc: '年齢や経験にかかわらず、新しい知識やスキルを身につけ、仕事や生活、地域活動に生かせる学びの機会を広げます。',
         status: 'existing',
         statusNote: 'うべシニア大学',
+        mergedInto: 'work',
       },
     ],
     challenges: [
@@ -355,11 +370,17 @@ export const policies: Policy[] = [
         status: 'unconfirmed',
       },
       {
-        title: '再就職・キャリア形成',
-        desc: '年齢や離職期間、家庭環境にかかわらず、再就職やキャリアチェンジに必要な情報、学び、仕事の機会につながれる環境を目指します。',
+        // W5 + E5 (指示書 2026-12-20). Before: 「再就職・キャリア形成」 /
+        // 「年齢や離職期間、家庭環境にかかわらず、再就職やキャリアチェンジに必要な
+        // 情報、学び、仕事の機会につながれる環境を目指します。」
+        title: '学び直し・再就職・キャリア形成',
+        desc: '年齢や経験、離職期間、家庭環境にかかわらず、新しい知識やスキルを身につけ、再就職やキャリアチェンジ、仕事や生活、地域活動に生かせる機会を広げます。',
         status: 'existing',
-        statusNote: '宇部市シルバー人材センター',
-        statusUrl: 'https://webc.sjc.ne.jp/ubesc/index',
+        statusNote: 'うべシニア大学、宇部市シルバー人材センター',
+        related: [
+          { name: 'うべシニア大学' },
+          { name: '宇部市シルバー人材センター', url: 'https://webc.sjc.ne.jp/ubesc/index' },
+        ],
       },
       {
         title: '企業・大学・市内外の人材をつなぐ仕組み',
