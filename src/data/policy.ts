@@ -18,7 +18,11 @@
 export type ActionStatus = 'existing' | 'unconfirmed'
 
 export interface PolicyInitiative {
-  /** 重点的に取り組むテーマ — wording fixed by the 2026-12-17 leaflet definition */
+  /**
+   * 調査・検討中のテーマ (the 24 themes of 2026-12-17). Kept as the record of
+   * what is being researched, shown apart from `measures` — not the public
+   * policy itself, and not abolished either.
+   */
   title: string
   /** Theme description — fixed wording from the 2026-12-17 follow-up (all 24 themes) */
   desc: string
@@ -115,8 +119,12 @@ export interface Policy {
   summary: string
   /** 対象 (2026-12-17 leaflet definition, fixed wording) */
   target: string
-  /** Leaflet short form of the themes, same order as `initiatives` */
-  leafletThemes: string[]
+  /**
+   * 施策 of the public policy v1.0 (指示書 2026-12-20, from Notion「初回公開版
+   * v1.0」). This is the main display of the policy: 4分野・8施策 (3・1・1・3).
+   * Do not pad a field to match the others.
+   */
+  measures: string[]
   background: string[]
   initiatives: PolicyInitiative[]
   challenges: string[]
@@ -141,11 +149,24 @@ export interface Policy {
  * itself changes (and record the change and reason in 政策の変更履歴) —
  * never for a deploy or a small design fix.
  */
-export const policyDefinitionUpdated = '2026-12-17'
+export const policyDefinitionUpdated = '2026-12-20'
 
-/** Shown under the themes on every policy view (fixed wording, 2026-12-17). */
+/**
+ * Version of the public policy (指示書 2026-12-20). Separate from the internal
+ * V2MOM manuscript version (v2momMeta.version). `published` is the day it
+ * actually went live on this site — set it on release, not the decision day.
+ */
+export const policyVersion = { version: 'v1.0', published: '2026-12-20' }
+
+/** Shown on the policy pages (fixed wording, 指示書 2026-12-20). */
+export const policyUpdateNote = '政策は、市民の皆さんの声や調査結果を踏まえ、必要に応じて更新していきます。'
+
+/**
+ * Shown under the 調査・検討中のテーマ (2026-12-17 wording; first sentence
+ * changed 2026-12-20 so the themes read as research, not as the v1.0 施策).
+ */
 export const themesNote =
-  'これらは、目指す未来の実現に向けて重点的に取り組むテーマです。既存の制度や取り組み、市民の声、データなどをもとに調査・検討を進め、具体的な政策提案につなげていきます。'
+  'これらは、政策の検討にあたって調査・検討しているテーマです。既存の制度や取り組み、市民の声、データなどをもとに調査・検討を進め、具体的な政策提案につなげていきます。'
 
 /** Lead for 市政への基本姿勢 (fixed wording, 2026-12-17). */
 export const civicStanceLead = '見える・参加できる・改善し続ける。この3つは、すべての政策に共通する市政への基本姿勢です。'
@@ -172,17 +193,15 @@ export const policies: Policy[] = [
     number: '01',
     emoji: '📚',
     name: '教育・人材育成',
-    tagline: '子どもから大人まで、学び続けられる宇部へ。',
+    tagline: '自分の未来を、自分で選べる。',
     image: '/images/policy-education.jpg',
     summary:
       '年齢や家庭環境、暮らす場所にかかわらず、自分の可能性を広げられる学びの環境を目指します。子どもたちの多様な学びや体験の機会を増やすとともに、社会人やシニアも学び続けられる環境づくりに取り組みます。',
     target: '子ども、学生、社会人、シニアなど、すべての世代。',
-    leafletThemes: [
-      'IT・AI教育とプログラミング体験',
-      '学び・体験格差への対応',
-      '不登校の子どもの多様な学び',
-      '地域と連携したキャリア教育',
-      '社会人・シニアの学び直し',
+    measures: [
+      '多様な仕事や生き方に出会えるキャリア教育',
+      'IT・AI・ものづくりの実践的な学び',
+      '家庭環境や地域による体験格差の解消',
     ],
     background: [
       '人は、知らない世界を自分の選択肢にすることはできません。どのような仕事や生き方があるのか、どのような可能性が自分にあるのかを知る機会は、人生の選択肢を広げる第一歩です。',
@@ -287,18 +306,13 @@ export const policies: Policy[] = [
     number: '02',
     emoji: '💼',
     name: '仕事・産業振興',
-    tagline: '宇部に暮らしながら、多様な仕事や働き方を選べるまちへ。',
+    tagline: '宇部にいながら、自分らしく働ける。',
     image: '/images/policy-work.jpg',
     summary:
       '地域企業の成長と、一人ひとりのキャリア形成の両方を支える環境を目指します。地域産業と新しい技術、人材、働き方をつなぎ、宇部に暮らしながら自分らしく働ける選択肢を増やします。',
     target: '地域企業、経営者、働く人、学生、起業希望者、再就職希望者など。',
-    leafletThemes: [
-      '地元中小企業のデジタル・AI活用',
-      '起業・新規事業への支援',
-      '事業承継と人材確保',
-      'テレワーク・副業など多様な働き方',
-      '再就職・キャリア形成への支援',
-      '地域企業と大学・人材の連携',
+    measures: [
+      'テレワーク・副業・再就職など、多様な働き方の支援',
     ],
     background: [
       'デジタル技術の進化や働き方の多様化により、暮らす場所と働く場所の関係は変化しています。都市部に移住することだけが、新しい仕事やキャリアに出会うための選択肢ではありません。',
@@ -425,19 +439,13 @@ export const policies: Policy[] = [
     number: '03',
     emoji: '🌱',
     name: '子育て・暮らしの支援',
-    tagline: 'ライフステージにかかわらず、自分らしく暮らせる宇部へ。',
+    tagline: 'ライフステージにかかわらず、自分らしく暮らせる。',
     image: '/images/policy-childcare.jpg',
     summary:
       '結婚、出産、子育て、仕事、介護など、人生のさまざまな場面で自分が望む選択をできる環境を目指します。暮らしの困りごとを一人で抱え込まず、必要な支援や地域とのつながりを得られるまちづくりに取り組みます。',
     target: '子育て世帯、ひとり親家庭、介護を担う方、高齢者、障害のある方を含む、すべての市民。',
-    leafletThemes: [
-      '希望する結婚・出産・子育てへの支援',
-      '病児保育、一時預かり、放課後の居場所',
-      '妊娠期から子育て期までの相談',
-      '多様な家庭への支援',
-      '育児・介護と仕事の両立',
-      '高齢者・障害のある方の生活環境',
-      '地域の移動手段・公共交通',
+    measures: [
+      '子育て・介護と仕事を両立できる環境づくり',
     ],
     background: [
       '人生には、結婚、出産、子育て、仕事、介護など、さまざまなライフステージがあります。そのなかで、自分が望む生き方を、経済的な事情や家庭環境、支援の不足によって諦めざるを得ないことがあります。',
@@ -555,18 +563,15 @@ export const policies: Policy[] = [
     number: '04',
     emoji: '🏛️',
     name: '市民参加・行政改革',
-    tagline: '市民とともに、未来をつくる宇部へ。',
+    tagline: '見える・参加できる・改善し続ける市政へ。',
     image: '/images/policy-city.jpg',
     summary:
       '市民の声が届きやすく、行政の取り組みがわかりやすく、誰もが参加できる市政を目指します。デジタル技術を活用しながら、市民の声とデータに基づいて政策を検証し、改善し続ける仕組みづくりに取り組みます。',
     target: 'すべての市民、地域団体、行政、地域企業など。',
-    leafletThemes: [
-      '幅広い世代の市民参加',
-      '予算・事業進捗・政策成果の可視化',
-      '行政手続きのオンライン化・簡素化',
-      'デジタル利用への支援',
-      '市民の意見と対応状況の共有',
-      '政策の検証と改善',
+    measures: [
+      '予算・事業進捗・政策成果の見える化',
+      '市民の声と対応状況の共有',
+      'データと現場の声による政策の検証・改善',
     ],
     background: [
       'まちの未来を考えるうえで、市民一人ひとりの経験や暮らしの中で感じる課題は、大切な情報です。',

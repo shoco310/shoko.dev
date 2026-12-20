@@ -1771,6 +1771,30 @@ a.profile-award:hover {
   line-height: 1.7;
   color: var(--gray);
 }
+/* 施策 (public policy v1.0): a plain bulleted list under the aim */
+.v2mom-method__measures {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.v2mom-method__measures span {
+  position: relative;
+  padding-left: 1.1em;
+}
+.v2mom-method__measures span::before {
+  content: '';
+  position: absolute;
+  left: 0.2em;
+  top: 0.75em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pink);
+}
 .v2mom-method {
   padding: var(--space-3) var(--space-1);
 }
@@ -2045,6 +2069,17 @@ a.profile-award:hover {
 }
 
 /* ===== Policy page: 2026-12-17 definition (summary, 対象, pending items) ===== */
+.policy-detail__measures {
+  margin: 0 0 var(--space-2);
+  padding-left: 1.3em;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.policy-detail__measures li::marker {
+  color: var(--pink);
+}
 .policy-detail__section .policy-detail__summary {
   font-size: 1.0625rem;
   font-weight: 700;
