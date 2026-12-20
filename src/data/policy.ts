@@ -115,9 +115,9 @@ export interface Policy {
   name: string
   tagline: string
   image: string
-  /** 目指す状態 (概要) — v1.1 wording, 指示書 2026-12-20 (10施策) */
+  /** 目指す状態 (概要) — v1.0 wording, 指示書 2026-12-20 (10施策) */
   summary: string
-  /** 対象 (2026-12-17). Not shown since v1.1: kept as the earlier record. */
+  /** 対象 (2026-12-17). Not shown since v1.0: kept as the earlier record. */
   target: string
   /**
    * 施策 of the public policy (指示書 2026-12-20, 10施策 version). This is the
@@ -127,7 +127,7 @@ export interface Policy {
   measures: string[]
   /** なぜ私が取り組むのか — the candidate's own words; shown on the policy page only */
   reason: string
-  /** 政策の背景 (2026-12-17). Not shown since v1.1: kept as the earlier record. */
+  /** 政策の背景 (2026-12-17). Not shown since v1.0: kept as the earlier record. */
   background: string[]
   initiatives: PolicyInitiative[]
   challenges: string[]
