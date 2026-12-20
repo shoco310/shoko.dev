@@ -24,6 +24,9 @@ import { researchHref } from './ResearchPage'
  */
 export default function PolicyDetail({ policy }: { policy: Policy }) {
   const others = policies.filter(p => p.slug !== policy.slug)
+  // 調査・検討中のテーマ shown on the site: themes merged into another one stay
+  // in the data as the research record but are not listed (or counted) here.
+  const themes = policy.initiatives.filter(t => !t.mergedInto)
   const hasVoice = !!policy.voice && policy.voice.length > 0
   const hasData = !!policy.dataPoints && policy.dataPoints.length > 0
   const hasEvidence =
@@ -114,7 +117,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
                 </span>
                 <span>
                   調査・検討中のテーマ
-                  <span className="policy-themes__count">（{policy.initiatives.length}件）</span>
+                  <span className="policy-themes__count">（{themes.length}件）</span>
                 </span>
               </h2>
               <span className="policy-themes__icon" aria-hidden="true" />
@@ -126,7 +129,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
                 </p>
               ))}
               <ol className="policy-detail__initiatives">
-                {policy.initiatives.map((item, i) => (
+                {themes.map((item, i) => (
                   <li key={item.title}>
                     <div className="policy-detail__initiative-left">
                       <span className="policy-detail__initiative-num">{String(i + 1).padStart(2, '0')}</span>
@@ -142,15 +145,22 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
                       )}
                       {item.status === 'existing' && item.statusNote && (
                         <p className="policy-detail__status-note">
-                          関連制度：{item.statusNote}
-                          {item.statusUrl && (
-                            <>
-                              {' '}
-                              <a href={item.statusUrl} target="_blank" rel="noopener noreferrer">
-                                公式ページ →
-                              </a>
-                            </>
-                          )}
+                          関連制度：
+                          {(item.related ?? [{ name: item.statusNote, url: item.statusUrl }]).map((r, j, all) => (
+                            <span key={r.name}>
+                              {r.name}
+                              {r.url && (
+                                <>
+                                  {all.length > 1 ? '（' : ' '}
+                                  <a href={r.url} target="_blank" rel="noopener noreferrer">
+                                    公式ページ →
+                                  </a>
+                                  {all.length > 1 && '）'}
+                                </>
+                              )}
+                              {j < all.length - 1 && '、'}
+                            </span>
+                          ))}
                         </p>
                       )}
                     </div>
