@@ -303,9 +303,12 @@ body {
 
 /* ===== Top page ===== */
 .home-hero {
+  --hero-pb: var(--space-8);
   padding-top: calc(var(--header-h) + var(--space-6));
-  padding-bottom: var(--space-8);
+  padding-bottom: var(--hero-pb);
   border-bottom: 1px solid var(--line-soft);
+  /* White, with a very faint pink only towards the right edge. */
+  background: linear-gradient(to right, #fff 0%, #fff 45%, #fdf1f6 100%);
 }
 .home-hero__inner {
   display: grid;
@@ -357,36 +360,42 @@ body {
 .home-hero__more {
   margin: var(--space-3) 0 0;
 }
+/* Cut-out photo: no frame, no rounded corners. It stands on the bottom
+   edge of the section, so the waist-up crop reads as intentional. */
 .home-hero__photo {
-  margin: 0;
-  justify-self: end;
+  margin: 0 0 calc(-1 * var(--hero-pb));
+  align-self: end;
+  justify-self: center;
   width: 100%;
-  max-width: 520px;
+  max-width: 440px;
 }
 .home-hero__photo img {
+  display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: 72% 30%;
-  border-radius: var(--radius-md);
 }
 @media (max-width: 860px) {
   .home-hero {
     padding-top: calc(var(--header-h) + var(--space-4));
-    padding-bottom: var(--space-6);
   }
   .home-hero__inner {
     grid-template-columns: 1fr;
     gap: var(--space-4);
   }
+  /* Phones: head to chest above the text, fading out at the bottom. */
   .home-hero__photo {
     order: -1;
-    justify-self: stretch;
-    max-width: none;
+    margin: 0 auto;
+    max-width: 300px;
+    height: 300px;
+    overflow: hidden;
   }
   .home-hero__photo img {
-    aspect-ratio: 16 / 10;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
   }
 }
 
@@ -2007,7 +2016,7 @@ a.profile-award:hover {
   padding-block: clamp(32px, 1.5rem + 3vw, 56px);
 }
 .home-hero {
-  padding-bottom: var(--space-5);
+  --hero-pb: var(--space-5);
 }
 #activity.ui-section {
   padding-bottom: clamp(48px, 2rem + 4vw, 80px);
