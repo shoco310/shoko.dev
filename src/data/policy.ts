@@ -19,7 +19,8 @@ export type ActionStatus = 'existing' | 'unconfirmed'
 
 export interface PolicyInitiative {
   /**
-   * 調査・検討中のテーマ (the 24 themes of 2026-12-17). Kept as the record of
+   * 調査・検討中のテーマ (the 24 themes; titles are the original research
+   * names, 指示書 2026-12-20 統合版). Kept as the record of
    * what is being researched, shown apart from `measures` — not the public
    * policy itself, and not abolished either.
    */
@@ -168,8 +169,11 @@ export const policyVersion = policyVersions[policyVersions.length - 1]
 /** Shown on the policy pages (fixed wording, 指示書 2026-12-20). */
 export const policyUpdateNote = '政策は、市民の皆さんの声や調査結果を踏まえ、必要に応じて更新していきます。'
 
-/** Shown under the 調査・検討中のテーマ (fixed wording, 指示書 2026-12-20). */
-export const themesNote = '政策の具体化に向けて、調査・検討しているテーマです。'
+/** Shown when the 調査・検討中のテーマ are opened (fixed wording, 指示書 2026-12-20 統合版). */
+export const themesNote = [
+  '政策の具体化に向けて、調査・検討しているテーマです。',
+  '宇部市の現状や既存の取り組み、市民の皆さんの声を踏まえ、必要性や実現可能性を検討しながら、今後の政策に反映していきます。',
+]
 
 /** Lead for 市政への基本姿勢 (fixed wording, 2026-12-17). */
 export const civicStanceLead = '見える・参加できる・改善し続ける。この3つは、すべての政策に共通する市政への基本姿勢です。'
@@ -220,7 +224,7 @@ export const policies: Policy[] = [
         status: 'unconfirmed',
       },
       {
-        title: '家庭環境や地域による学び・体験格差への対応',
+        title: '家庭環境・地域による学び・体験格差',
         desc: '家庭の経済状況や暮らす地域にかかわらず、子どもたちが多様な学びや体験、人との出会いを得られる環境を目指します。',
         status: 'unconfirmed',
       },
@@ -231,7 +235,7 @@ export const policies: Policy[] = [
         statusNote: '校内ふれあい教室（全12中学校）、フリースクール等利用支援補助金、訪問型家庭教育支援事業',
       },
       {
-        title: '地域企業や大学と連携したキャリア教育',
+        title: '地域企業・大学と連携したキャリア教育',
         desc: '地域企業や大学、高専、さまざまな分野で活躍する人との出会いを通じて、子どもたちが多様な仕事や生き方を知り、自分の将来を考える機会を広げます。',
         status: 'unconfirmed',
       },
@@ -329,7 +333,7 @@ export const policies: Policy[] = [
     ],
     initiatives: [
       {
-        title: '地元中小企業のデジタル技術・AI活用',
+        title: '中小企業のデジタル・AI活用',
         desc: '地域企業が自社の課題や事業に合ったデジタル技術・AIを活用し、業務の効率化や新たな価値の創出につなげられる環境を目指します。',
         status: 'existing',
         statusNote: '宇部市中小企業等DX推進事業費補助金',
@@ -341,7 +345,7 @@ export const policies: Policy[] = [
         status: 'unconfirmed',
       },
       {
-        title: '地域企業の事業承継と人材確保',
+        title: '事業承継と人材確保',
         desc: '地域企業が培ってきた技術や事業を次の世代につなぎ、持続的な経営と新たな成長を支える環境づくりに取り組みます。',
         status: 'unconfirmed',
       },
@@ -351,14 +355,14 @@ export const policies: Policy[] = [
         status: 'unconfirmed',
       },
       {
-        title: '再就職・キャリア形成への支援',
+        title: '再就職・キャリア形成',
         desc: '年齢や離職期間、家庭環境にかかわらず、再就職やキャリアチェンジに必要な情報、学び、仕事の機会につながれる環境を目指します。',
         status: 'existing',
         statusNote: '宇部市シルバー人材センター',
         statusUrl: 'https://webc.sjc.ne.jp/ubesc/index',
       },
       {
-        title: '地元企業・大学・市内外の人材をつなぐ仕組み',
+        title: '企業・大学・市内外の人材をつなぐ仕組み',
         desc: '地域企業と大学・高専、市内外の多様な人材との交流や連携を促し、新しい事業、技術、人材育成につながる機会を広げます。',
         status: 'unconfirmed',
       },
@@ -466,18 +470,18 @@ export const policies: Policy[] = [
     ],
     initiatives: [
       {
-        title: '希望する結婚・出産・子育てを支える環境',
+        title: '希望する結婚・出産・子育て',
         desc: '結婚や出産に対する一人ひとりの意思を尊重し、希望するライフプランを経済的・社会的な理由で諦めなくてよい環境を目指します。',
         status: 'unconfirmed',
       },
       {
-        title: '病児保育、一時預かり、放課後の居場所',
+        title: '病児保育・一時預かり・放課後の居場所',
         desc: '子どもの急な体調不良や保護者の仕事、家庭の事情に応じて必要な支援を利用でき、子どもも保護者も安心して過ごせる環境を目指します。',
         status: 'existing',
         statusNote: '病児保育（すくすくハウス）、幼稚園一時預かり推進事業',
       },
       {
-        title: '妊娠期から子育て期までの相談・孤立防止',
+        title: '妊娠期から子育て期の相談・孤立防止',
         desc: '妊娠、出産、子育てに関する不安や悩みを一人で抱え込まず、必要な相談先や支援、地域とのつながりを得られる環境を目指します。',
         status: 'unconfirmed',
       },
@@ -492,12 +496,12 @@ export const policies: Policy[] = [
         status: 'unconfirmed',
       },
       {
-        title: '高齢者や障害のある方も暮らしやすい生活環境',
+        title: '高齢者・障害のある方の生活環境',
         desc: '年齢や障害の有無にかかわらず、必要な情報や生活サービスにアクセスでき、地域とのつながりを持ちながら自分らしく暮らせる環境を目指します。',
         status: 'unconfirmed',
       },
       {
-        title: '通学・通勤・通院・買い物を支える地域の移動手段',
+        title: '通学・通勤・通院・買い物の移動手段',
         desc: '暮らす地域や年齢、自家用車の有無にかかわらず、日常生活に必要な移動手段を確保できるよう、地域の実情に応じた公共交通や移動支援のあり方を検討します。',
         status: 'existing',
         statusNote: '宇部市地域公共交通計画、デマンドバス（2018年〜）',
@@ -594,7 +598,7 @@ export const policies: Policy[] = [
     ],
     initiatives: [
       {
-        title: '若者からシニアまで幅広い世代の市民参加',
+        title: '幅広い世代の市民参加',
         desc: '年齢や生活環境にかかわらず、多様な市民が地域の課題について意見を届け、まちの未来づくりに関われる機会を広げます。',
         status: 'existing',
         statusNote: '若者会議、高校生議会',
@@ -612,19 +616,19 @@ export const policies: Policy[] = [
         statusNote: '宇部市DX推進計画（令和5〜8年度）、スマート申請',
       },
       {
-        title: 'デジタル機器に不慣れな方への支援',
+        title: 'デジタルに不慣れな方への支援',
         desc: 'デジタル化によって誰かが取り残されることのないよう、利用方法の支援と、対面や電話などの選択肢の確保に取り組みます。',
         status: 'unconfirmed',
       },
       {
-        title: '市民から寄せられた意見と対応状況の共有',
+        title: '寄せられた意見と対応状況の共有',
         desc: '市民から寄せられた意見について、個人情報に配慮しながら、どのように検討され、対応や政策提案につながったのかを共有できる仕組みを目指します。',
         status: 'existing',
         statusNote: 'パブリックコメント制度（A〜D区分での回答を公表）',
         statusUrl: 'https://www.city.ube.yamaguchi.jp/shisei/kouhou/ikenchoushuu/1007973/index.html',
       },
       {
-        title: 'データと現場の声に基づく政策の検証・改善',
+        title: 'データと現場の声による政策の検証・改善',
         desc: '政策の成果や課題をデータと市民の声から把握し、検証結果を公開しながら、継続的に改善する仕組みづくりに取り組みます。',
         status: 'unconfirmed',
       },

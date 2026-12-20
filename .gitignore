@@ -19,3 +19,5 @@ vite.config.js
 # emitted by tsc -b (tsconfig.node.json), never commit
 scripts/*.js
 src/**/*.js
+scripts/*.d.ts
+src/data/*.d.ts

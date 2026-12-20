@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import { policies, policyDefinitionUpdated, policyUpdateNote, policyVersion, themesNote, type Policy } from '../data/policy'
 import { fieldIndicators } from '../data/v2mom'
 import { SourceList } from '../components/SourceList'
@@ -16,11 +16,10 @@ import { researchHref } from './ResearchPage'
 
 
 /**
- * One policy, in seven blocks shared by all four pages:
- * 施策 / 目指す状態 / なぜ私が取り組むのか/ 現状と課題（既存の行政施策）/ 調査・検討中のテーマ（具体的な提案・
- * 実現に向けた課題）/ 根拠となるデータや資料 / 調査・検討状況（評価指標・
- * 更新日）, then a link to the full change history (/changes).
- * The text itself comes unchanged from
+ * One policy, in seven blocks shared by all four pages (指示書 2026-12-20 統合版):
+ * 目指す状態 / 具体的な施策 / なぜ私が取り組むのか / 調査・検討中のテーマ (closed by
+ * default) / 現状と課題 / 根拠となるデータや資料 / 調査・検討状況, then a link to
+ * the full change history (/changes). The text itself comes unchanged from
  * src/data/policy.ts; only the order and block headings are shared.
  */
 export default function PolicyDetail({ policy }: { policy: Policy }) {
@@ -36,11 +35,11 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
   const indicator = fieldIndicators.find(f => f.slug === policy.slug)
 
   const blocks = [
-    { id: 'measures', title: '施策' },
     { id: 'future', title: '目指す状態' },
+    { id: 'measures', title: '具体的な施策' },
     { id: 'reason', title: 'なぜ私が取り組むのか' },
-    { id: 'current', title: '現状と課題' },
     { id: 'proposals', title: '調査・検討中のテーマ' },
+    { id: 'current', title: '現状と課題' },
     { id: 'evidence', title: '根拠となるデータや資料' },
     { id: 'research', title: '調査・検討状況' },
   ]
@@ -78,7 +77,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
           <ol>
             {blocks.map((b, i) => (
               <li key={b.id}>
-                <a href={`#${b.id}`} onClick={jumpTo(b.id)}>
+                <a href={`#${b.id}`} onClick={b.id === 'proposals' ? openThemes : jumpTo(b.id)}>
                   <span aria-hidden="true">{i + 1}</span>
                   {b.title}
                 </a>
@@ -87,7 +86,11 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
           </ol>
         </nav>
 
-        <Block id="measures" n={1} title="施策">
+        <Block id="future" n={1} title="目指す状態">
+          <p className="policy-detail__summary">{policy.summary}</p>
+        </Block>
+
+        <Block id="measures" n={2} title="具体的な施策">
           <ul className="policy-detail__measures">
             {policy.measures.map(m => (
               <li key={m}>{m}</li>
@@ -98,15 +101,77 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
           </p>
         </Block>
 
-        <Block id="future" n={2} title="目指す状態">
-          <p className="policy-detail__summary">{policy.summary}</p>
-        </Block>
-
         <Block id="reason" n={3} title="なぜ私が取り組むのか">
-          <p>{policy.reason}</p>
+          <p className="policy-detail__reason">{policy.reason}</p>
         </Block>
 
-        <Block id="current" n={4} title="現状と課題">
+        <section className="policy-detail__section policy-themes" id="proposals" aria-labelledby="proposals-h">
+          <details className="policy-themes__details">
+            <summary className="policy-themes__summary">
+              <h2 className="policy-detail__heading" id="proposals-h">
+                <span className="policy-detail__heading-num" aria-hidden="true">
+                  4
+                </span>
+                <span>
+                  調査・検討中のテーマ
+                  <span className="policy-themes__count">（{policy.initiatives.length}件）</span>
+                </span>
+              </h2>
+              <span className="policy-themes__icon" aria-hidden="true" />
+            </summary>
+            <div className="policy-themes__body">
+              {themesNote.map(t => (
+                <p key={t} className="policy-themes__note">
+                  {t}
+                </p>
+              ))}
+              <ol className="policy-detail__initiatives">
+                {policy.initiatives.map((item, i) => (
+                  <li key={item.title}>
+                    <div className="policy-detail__initiative-left">
+                      <span className="policy-detail__initiative-num">{String(i + 1).padStart(2, '0')}</span>
+                      <h3>{item.title}</h3>
+                      {item.status === 'existing' && item.statusNote && (
+                        <span className="status-badge status-badge--existing">関連する既存制度あり</span>
+                      )}
+                    </div>
+                    <div className="policy-detail__initiative-right">
+                      <p>{item.desc}</p>
+                      {item.status !== 'existing' && (
+                        <p className="policy-detail__status-note">既存施策・関連制度を調査中</p>
+                      )}
+                      {item.status === 'existing' && item.statusNote && (
+                        <p className="policy-detail__status-note">
+                          関連制度：{item.statusNote}
+                          {item.statusUrl && (
+                            <>
+                              {' '}
+                              <a href={item.statusUrl} target="_blank" rel="noopener noreferrer">
+                                公式ページ →
+                              </a>
+                            </>
+                          )}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <dl className="policy-detail__pending">
+                <div>
+                  <dt>具体的な提案・検討内容</dt>
+                  <dd>検討中</dd>
+                </div>
+                <div>
+                  <dt>実現に向けた課題</dt>
+                  <dd>調査中</dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+        </section>
+
+        <Block id="current" n={5} title="現状と課題">
           {policy.challenges.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -135,52 +200,6 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
               ))}
             </div>
           )}
-        </Block>
-
-        <Block id="proposals" n={5} title="調査・検討中のテーマ">
-          <ol className="policy-detail__initiatives">
-            {policy.initiatives.map((item, i) => (
-              <li key={item.title}>
-                <div className="policy-detail__initiative-left">
-                  <span className="policy-detail__initiative-num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{item.title}</h3>
-                  {item.status === 'existing' && item.statusNote && (
-                    <span className="status-badge status-badge--existing">関連する既存制度あり</span>
-                  )}
-                </div>
-                <div className="policy-detail__initiative-right">
-                  <p>{item.desc}</p>
-                  {item.status !== 'existing' && (
-                    <p className="policy-detail__status-note">既存施策・関連制度を調査中</p>
-                  )}
-                  {item.status === 'existing' && item.statusNote && (
-                    <p className="policy-detail__status-note">
-                      関連制度：{item.statusNote}
-                      {item.statusUrl && (
-                        <>
-                          {' '}
-                          <a href={item.statusUrl} target="_blank" rel="noopener noreferrer">
-                            公式ページ →
-                          </a>
-                        </>
-                      )}
-                    </p>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="policy-detail__data-source-note">{themesNote}</p>
-          <dl className="policy-detail__pending">
-            <div>
-              <dt>具体的な提案・検討内容</dt>
-              <dd>検討中</dd>
-            </div>
-            <div>
-              <dt>実現に向けた課題</dt>
-              <dd>調査中</dd>
-            </div>
-          </dl>
         </Block>
 
         <Block id="evidence" n={6} title="根拠となるデータや資料">
@@ -316,6 +335,13 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
       </div>
     </article>
   )
+}
+
+/** The table of contents link to the closed 調査・検討中のテーマ opens it first. */
+function openThemes(e: MouseEvent) {
+  const details = document.querySelector<HTMLDetailsElement>('#proposals details')
+  if (details) details.open = true
+  jumpTo('proposals')(e)
 }
 
 function Block({ id, n, title, children }: { id: string; n: number; title: string; children: ReactNode }) {
