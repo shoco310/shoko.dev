@@ -16,8 +16,8 @@ import { researchHref } from './ResearchPage'
 
 
 /**
- * One policy, in six blocks shared by all four pages:
- * 施策（公開政策 v1.0）/ 目指す状態（政策の背景）/ 現状と課題（既存の行政施策）/ 調査・検討中のテーマ（具体的な提案・
+ * One policy, in seven blocks shared by all four pages:
+ * 施策 / 目指す状態 / なぜ私が取り組むのか/ 現状と課題（既存の行政施策）/ 調査・検討中のテーマ（具体的な提案・
  * 実現に向けた課題）/ 根拠となるデータや資料 / 調査・検討状況（評価指標・
  * 更新日）, then a link to the full change history (/changes).
  * The text itself comes unchanged from
@@ -38,6 +38,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
   const blocks = [
     { id: 'measures', title: '施策' },
     { id: 'future', title: '目指す状態' },
+    { id: 'reason', title: 'なぜ私が取り組むのか' },
     { id: 'current', title: '現状と課題' },
     { id: 'proposals', title: '調査・検討中のテーマ' },
     { id: 'evidence', title: '根拠となるデータや資料' },
@@ -99,19 +100,13 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
 
         <Block id="future" n={2} title="目指す状態">
           <p className="policy-detail__summary">{policy.summary}</p>
-          <p className="policy-detail__target">
-            <strong>対象：</strong>
-            {policy.target}
-          </p>
-          <div className="policy-detail__sub">
-            <h3 className="policy-detail__subheading">政策の背景</h3>
-            {policy.background.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </div>
         </Block>
 
-        <Block id="current" n={3} title="現状と課題">
+        <Block id="reason" n={3} title="なぜ私が取り組むのか">
+          <p>{policy.reason}</p>
+        </Block>
+
+        <Block id="current" n={4} title="現状と課題">
           {policy.challenges.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -142,7 +137,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
           )}
         </Block>
 
-        <Block id="proposals" n={4} title="調査・検討中のテーマ">
+        <Block id="proposals" n={5} title="調査・検討中のテーマ">
           <ol className="policy-detail__initiatives">
             {policy.initiatives.map((item, i) => (
               <li key={item.title}>
@@ -188,7 +183,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
           </dl>
         </Block>
 
-        <Block id="evidence" n={5} title="根拠となるデータや資料">
+        <Block id="evidence" n={6} title="根拠となるデータや資料">
           {hasData && (
             <div className="policy-detail__sub">
               <h3 className="policy-detail__subheading">数字で見る宇部の現状</h3>
@@ -217,7 +212,7 @@ export default function PolicyDetail({ policy }: { policy: Policy }) {
           </div>
         </Block>
 
-        <Block id="research" n={6} title="調査・検討状況">
+        <Block id="research" n={7} title="調査・検討状況">
           {hasEvidence && (
             <div className="policy-detail__sub">
               <h3 className="policy-detail__subheading">調査結果から考えられること</h3>

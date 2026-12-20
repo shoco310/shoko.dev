@@ -30,7 +30,6 @@ export default function PoliciesPage() {
                 </span>
                 <span className="policy-rows__body">
                   <span className="policy-rows__summary">{p.summary}</span>
-                  <span className="policy-rows__target">対象：{p.target}</span>
                   <span className="policy-rows__label">施策</span>
                   <span className="policy-rows__list">
                     {p.measures.map(m => (

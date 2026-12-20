@@ -115,16 +115,19 @@ export interface Policy {
   name: string
   tagline: string
   image: string
-  /** Policy body text (2026-12-17 leaflet definition, fixed wording) */
+  /** 目指す状態 (概要) — v1.0 wording, 指示書 2026-12-20 (10施策) */
   summary: string
-  /** 対象 (2026-12-17 leaflet definition, fixed wording) */
+  /** 対象 (2026-12-17). Not shown since v1.0: kept as the earlier record. */
   target: string
   /**
-   * 施策 of the public policy v1.0 (指示書 2026-12-20, from Notion「初回公開版
-   * v1.0」). This is the main display of the policy: 4分野・8施策 (3・1・1・3).
-   * Do not pad a field to match the others.
+   * 施策 of the public policy (指示書 2026-12-20, 10施策 version). This is the
+   * main display of the policy: 4分野・10施策 (3・2・2・3). Do not pad a field
+   * to match the others.
    */
   measures: string[]
+  /** なぜ私が取り組むのか — the candidate's own words; shown on the policy page only */
+  reason: string
+  /** 政策の背景 (2026-12-17). Not shown since v1.0: kept as the earlier record. */
   background: string[]
   initiatives: PolicyInitiative[]
   challenges: string[]
@@ -152,21 +155,21 @@ export interface Policy {
 export const policyDefinitionUpdated = '2026-12-20'
 
 /**
- * Version of the public policy (指示書 2026-12-20). Separate from the internal
- * V2MOM manuscript version (v2momMeta.version). `published` is the day it
- * actually went live on this site — set it on release, not the decision day.
+ * Versions of the public policy (指示書 2026-12-20), newest last. Separate
+ * from the internal V2MOM manuscript version (v2momMeta.version).
+ * `published` is the day the version actually went live on this site — set
+ * it on release, not on the decision day.
+ *   v1.0  4分野・10施策 (first public version). An 8施策 draft was live for a
+ *         few hours on 2026-12-20; the user chose to start counting here.
  */
-export const policyVersion = { version: 'v1.0', published: '2026-12-20' }
+export const policyVersions = [{ version: 'v1.0', published: '2026-12-20' }]
+export const policyVersion = policyVersions[policyVersions.length - 1]
 
 /** Shown on the policy pages (fixed wording, 指示書 2026-12-20). */
 export const policyUpdateNote = '政策は、市民の皆さんの声や調査結果を踏まえ、必要に応じて更新していきます。'
 
-/**
- * Shown under the 調査・検討中のテーマ (2026-12-17 wording; first sentence
- * changed 2026-12-20 so the themes read as research, not as the v1.0 施策).
- */
-export const themesNote =
-  'これらは、政策の検討にあたって調査・検討しているテーマです。既存の制度や取り組み、市民の声、データなどをもとに調査・検討を進め、具体的な政策提案につなげていきます。'
+/** Shown under the 調査・検討中のテーマ (fixed wording, 指示書 2026-12-20). */
+export const themesNote = '政策の具体化に向けて、調査・検討しているテーマです。'
 
 /** Lead for 市政への基本姿勢 (fixed wording, 2026-12-17). */
 export const civicStanceLead = '見える・参加できる・改善し続ける。この3つは、すべての政策に共通する市政への基本姿勢です。'
@@ -193,16 +196,18 @@ export const policies: Policy[] = [
     number: '01',
     emoji: '📚',
     name: '教育・人材育成',
-    tagline: '自分の未来を、自分で選べる。',
+    tagline: '子どもたちが、自分の未来を自分で選べる。',
     image: '/images/policy-education.jpg',
     summary:
-      '年齢や家庭環境、暮らす場所にかかわらず、自分の可能性を広げられる学びの環境を目指します。子どもたちの多様な学びや体験の機会を増やすとともに、社会人やシニアも学び続けられる環境づくりに取り組みます。',
+      '子どもたちが多様な仕事や生き方に出会い、家庭環境や暮らす地域にかかわらず、自分の可能性を広げられる学びの環境を目指します。',
     target: '子ども、学生、社会人、シニアなど、すべての世代。',
     measures: [
       '多様な仕事や生き方に出会えるキャリア教育',
       'IT・AI・ものづくりの実践的な学び',
       '家庭環境や地域による体験格差の解消',
     ],
+    reason:
+      '私自身、宇部で学生だった頃は、将来の仕事やキャリアについて教えてくれる人や、目標となる人に出会う機会が少なく、選択肢を十分に知ることができませんでした。宇部を離れ、多様な人や仕事に出会ったことで、自分の可能性が広がりました。子どもたちが早い段階からさまざまな世界を知り、自分で未来を選べる環境をつくりたいと考えています。',
     background: [
       '人は、知らない世界を自分の選択肢にすることはできません。どのような仕事や生き方があるのか、どのような可能性が自分にあるのかを知る機会は、人生の選択肢を広げる第一歩です。',
       '学びは、子どもの頃だけのものではありません。社会人になってからも、子育て中でも、年齢を重ねてからも、新しいことを学び、可能性を広げることができます。',
@@ -309,11 +314,14 @@ export const policies: Policy[] = [
     tagline: '宇部にいながら、自分らしく働ける。',
     image: '/images/policy-work.jpg',
     summary:
-      '地域企業の成長と、一人ひとりのキャリア形成の両方を支える環境を目指します。地域産業と新しい技術、人材、働き方をつなぎ、宇部に暮らしながら自分らしく働ける選択肢を増やします。',
+      '新しいスキルを身につけ、一人ひとりが自分の可能性やキャリアを広げられる環境を目指します。',
     target: '地域企業、経営者、働く人、学生、起業希望者、再就職希望者など。',
     measures: [
+      'IT・AIスキルの習得とキャリア形成の支援',
       'テレワーク・副業・再就職など、多様な働き方の支援',
     ],
+    reason:
+      '私はエンジニアとしてITの世界に入り、技術を学び、人とつながることで仕事やキャリアの選択肢を広げてきました。その後、技術コミュニティの運営や起業にも携わってきました。暮らす場所や年齢、これまでの経験にかかわらず、学び直しや新しい働き方に挑戦できる機会を広げたいと考えています。',
     background: [
       'デジタル技術の進化や働き方の多様化により、暮らす場所と働く場所の関係は変化しています。都市部に移住することだけが、新しい仕事やキャリアに出会うための選択肢ではありません。',
       '一方で、地域の企業が持つ技術や経験、人材は、宇部の産業を支える大切な財産です。これまで培ってきた強みを次の世代につなぎながら、新しい技術や事業、人材との接点を増やすことも重要です。',
@@ -442,11 +450,14 @@ export const policies: Policy[] = [
     tagline: 'ライフステージにかかわらず、自分らしく暮らせる。',
     image: '/images/policy-childcare.jpg',
     summary:
-      '結婚、出産、子育て、仕事、介護など、人生のさまざまな場面で自分が望む選択をできる環境を目指します。暮らしの困りごとを一人で抱え込まず、必要な支援や地域とのつながりを得られるまちづくりに取り組みます。',
+      '子育てや介護を一人で抱え込まず、仕事や自分自身の人生も大切にできる環境を目指します。',
     target: '子育て世帯、ひとり親家庭、介護を担う方、高齢者、障害のある方を含む、すべての市民。',
     measures: [
       '子育て・介護と仕事を両立できる環境づくり',
+      '妊娠期から子育て期の相談・交流の充実と孤立防止',
     ],
+    reason:
+      '私はシングルマザーとして子どもを育てながら働き、キャリアを築いてきました。また、仕事を通じて人と人をつなぐコミュニティづくりに取り組んできました。子育てや介護を理由に自分の人生や仕事を諦めなくていいように、孤立を防ぎ、必要な支援や人とのつながりを得られる環境をつくりたいと考えています。',
     background: [
       '人生には、結婚、出産、子育て、仕事、介護など、さまざまなライフステージがあります。そのなかで、自分が望む生き方を、経済的な事情や家庭環境、支援の不足によって諦めざるを得ないことがあります。',
       '少子化は社会全体で向き合うべき課題ですが、結婚や出産を一律に求めるのではなく、一人ひとりの意思を尊重し、希望するライフプランを選べる環境を整えることが大切です。',
@@ -566,13 +577,15 @@ export const policies: Policy[] = [
     tagline: '見える・参加できる・改善し続ける市政へ。',
     image: '/images/policy-city.jpg',
     summary:
-      '市民の声が届きやすく、行政の取り組みがわかりやすく、誰もが参加できる市政を目指します。デジタル技術を活用しながら、市民の声とデータに基づいて政策を検証し、改善し続ける仕組みづくりに取り組みます。',
+      '市政の情報をわかりやすくし、市民の声とデータを政策の検証・改善につなげます。',
     target: 'すべての市民、地域団体、行政、地域企業など。',
     measures: [
       '予算・事業進捗・政策成果の見える化',
       '市民の声と対応状況の共有',
       'データと現場の声による政策の検証・改善',
     ],
+    reason:
+      'エンジニアやコミュニティ運営の仕事を通じて、情報を共有し、利用する人の声を聞きながら仕組みを改善することを大切にしてきました。市政でも、何が行われ、どんな成果があり、どう改善されるのかを市民が知り、意見を届けられることが大切だと考えています。技術やデータを目的ではなく手段として活用し、市民とともに改善を積み重ねる市政を目指します。',
     background: [
       'まちの未来を考えるうえで、市民一人ひとりの経験や暮らしの中で感じる課題は、大切な情報です。',
       '市民が意見を届けられることだけでなく、その意見がどのように検討され、行政の取り組みや政策にどう反映されたのかを確認できることも重要です。',
