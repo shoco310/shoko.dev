@@ -20,7 +20,7 @@ export default function ChangesPage() {
     <PageLayout
       en="CHANGES"
       title="政策の変更履歴"
-      lead="政策をいつ、なぜ、何をもとに変えたのかを公開しています。過去の記録は消さずに残します。"
+      lead="政策をいつ、なぜ、何をもとに変えたのかを公開しています。過去の記録は消さずに残します。この履歴は、2026年12月20日に公開した政策から記録しています。"
     >
       <div className="issues-filters" role="group" aria-label="変更履歴の絞り込み">
         <label>

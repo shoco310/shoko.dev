@@ -159,13 +159,10 @@ export const policyDefinitionUpdated = '2026-12-20'
  * from the internal V2MOM manuscript version (v2momMeta.version).
  * `published` is the day the version actually went live on this site — set
  * it on release, not on the decision day.
- *   v1.0  4分野・8施策  (first public version)
- *   v1.1  4分野・10施策, new 目指す状態 and なぜ私が取り組むのか
+ *   v1.0  4分野・10施策 (first public version). An 8施策 draft was live for a
+ *         few hours on 2026-12-20; the user chose to start counting here.
  */
-export const policyVersions = [
-  { version: 'v1.0', published: '2026-12-20' },
-  { version: 'v1.1', published: '2026-12-20' },
-]
+export const policyVersions = [{ version: 'v1.0', published: '2026-12-20' }]
 export const policyVersion = policyVersions[policyVersions.length - 1]
 
 /** Shown on the policy pages (fixed wording, 指示書 2026-12-20). */
