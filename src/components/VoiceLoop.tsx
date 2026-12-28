@@ -38,7 +38,7 @@ export default function VoiceLoop() {
       <p className="participate__intro">
         政策は、つくって終わりではありません。
         <br />
-        宇部で暮らす皆さんの声から、一緒に育てていきます。
+        地域で暮らす皆さんの声から、一緒に育てていきます。
       </p>
       <ol className="participate__steps">
         {steps.map((step, i) => (

@@ -7,12 +7,12 @@
  * that sentence is not used until such a mechanism exists (reported to the
  * operator on 2026-12-17).
  */
-export const participationHeading = '宇部の未来づくりに参加しませんか？'
+export const participationHeading = '地域の未来づくりに参加しませんか？'
 
 export const participation = {
   voice: {
     title: '声を届ける',
-    text: '宇部での暮らしの中で感じている困りごとや、もっとよくしたいことを教えてください。名前や連絡先の入力は任意です。投稿内容は原則非公開です。',
+    text: '暮らしの中で感じている困りごとや、もっとよくしたいことを教えてください。名前や連絡先の入力は任意です。投稿内容は原則非公開です。',
   },
   volunteer: {
     title: '活動に参加する',

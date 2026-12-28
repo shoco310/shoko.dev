@@ -14,7 +14,7 @@ import { supportPage } from './support'
 
 export const SITE_NAME = 'さとうしょうこ'
 export const SITE_URL = 'https://shoko.dev'
-export const SITE_TITLE = 'さとうしょうこ | 誰もが挑戦できる宇部へ'
+export const SITE_TITLE = 'さとうしょうこ | 誰もが挑戦できるまちへ'
 
 export type StaticPageName =
   | 'profile'
@@ -43,7 +43,7 @@ export interface PageMeta {
 export const staticPages: Record<StaticPageName, PageMeta> = {
   profile: {
     title: '私について',
-    description: 'さとうしょうこのプロフィールと、宇部への想い。',
+    description: 'さとうしょうこのプロフィールと、地元への想い。',
   },
   vision: {
     title: 'V2MOM（目指す未来）',
@@ -78,13 +78,13 @@ export const staticPages: Record<StaticPageName, PageMeta> = {
   },
   voice: {
     title: '困りごと・ご意見を送る',
-    description: '宇部での暮らしの中の困りごとや、政策へのご意見をお寄せください。政策づくりの参考にします。',
+    description: '暮らしの中の困りごとや、政策へのご意見をお寄せください。政策づくりの参考にします。',
     flag: 'voice',
   },
   join: {
     title: '一緒に活動する',
     description:
-      '宇部の未来を、一緒につくりませんか？地域の課題を知り、政策を考え、日々の活動を支えてくださるボランティアを募集しています。',
+      '地域の未来を、一緒につくりませんか？地域の課題を知り、政策を考え、日々の活動を支えてくださるボランティアを募集しています。',
     flag: 'volunteer',
   },
   support: {
@@ -110,7 +110,7 @@ export const staticPages: Record<StaticPageName, PageMeta> = {
 export const homeMeta = {
   title: SITE_TITLE,
   description:
-    '宇部から新しい挑戦を。さとうしょうこ公式サイト。教育・人材育成、仕事・産業振興、女性・子育て支援、市民参加・行政改革に取り組みます。',
+    '誰もが挑戦できるまちへ。さとうしょうこ公式サイト。教育・人材育成、仕事・産業振興、子育て・暮らしの支援、市民参加・行政改革に取り組みます。',
 }
 
 /** Cut to about 120 characters for search results and SNS cards. */
