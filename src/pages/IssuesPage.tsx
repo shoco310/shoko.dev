@@ -147,7 +147,7 @@ function VoiceCta() {
       <div>
         <p className="issues-cta-panel__title">あなたの声を届けてください</p>
         <p className="issues-cta-panel__text">
-          宇部での暮らしの中で感じている困りごとや、もっとよくしたいことを教えてください。
+          暮らしの中で感じている困りごとや、もっとよくしたいことを教えてください。
         </p>
         <ul className="issues-cta-panel__notes">
           <li>内容は公開されません。佐藤祥子が読みます</li>

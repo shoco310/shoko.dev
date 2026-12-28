@@ -28,7 +28,7 @@ export default function Footer() {
             <a href={siteLinks[0].href} className="site-footer__logo">
               さとうしょうこ
             </a>
-            <p className="site-footer__tagline">誰もが挑戦できる宇部へ。</p>
+            <p className="site-footer__tagline">誰もが挑戦できるまちへ。</p>
           </div>
           <ul className="site-footer__sns" aria-label="SNS・LINE">
             <li>

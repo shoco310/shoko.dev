@@ -9,13 +9,13 @@ const steps = [
   {
     num: '01',
     title: '声を集める',
-    desc: '暮らしの中で感じる困りごとや、宇部市の政策へのご意見・アイデアをお寄せください。いただいた声は公開せず、一つひとつ大切に読み、今後の政策づくりに活かします。',
+    desc: '暮らしの中で感じる困りごとや、市の政策へのご意見・アイデアをお寄せください。いただいた声は公開せず、一つひとつ大切に読み、今後の政策づくりに活かします。',
     links: voiceEnabled ? [{ href: routeHref({ name: 'voice' }), label: '困りごと・ご意見を送る', primary: true }] : [],
   },
   {
     num: '02',
     title: '政策を改善する',
-    desc: '宇部市の課題に向き合うため、4つの政策を掲げています。市民の皆さんの声や、公式資料・データをもとに政策調査を進め、よりよい政策へと改善していきます。',
+    desc: 'まちの課題に向き合うため、4つの政策を掲げています。市民の皆さんの声や、公式資料・データをもとに政策調査を進め、よりよい政策へと改善していきます。',
     links: [
       { href: routeHref({ name: 'policies' }), label: '4つの政策を見る', primary: false },
       { href: routeHref({ name: 'research' }), label: '政策調査を見る', primary: false },
@@ -38,7 +38,7 @@ export default function VoiceLoop() {
       <p className="participate__intro">
         政策は、つくって終わりではありません。
         <br />
-        宇部で暮らす皆さんの声から、一緒に育てていきます。
+        地域で暮らす皆さんの声から、一緒に育てていきます。
       </p>
       <ol className="participate__steps">
         {steps.map((step, i) => (

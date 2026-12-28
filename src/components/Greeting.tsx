@@ -25,7 +25,7 @@ export default function Greeting({
         <div className="greeting__body">
 
           <Block>
-            <p className="greeting__lead">宇部で、挑戦する人を増やしたい。</p>
+            <p className="greeting__lead">地元で、挑戦する人を増やしたい。</p>
           </Block>
 
           <Block>
@@ -35,11 +35,12 @@ export default function Greeting({
             <p>
               28歳で地元を離れ、東京のIT業界へ。エンジニアとして技術を学び、技術広報やコミュニティ運営に携わるなかで、多くの人が新しい一歩を踏み出す瞬間を見てきました。私自身も、学ぶ機会と、応援してくれる仲間に何度も助けられてきました。
             </p>
-            <p>今度は私が、これまで受け取ってきたものを、育ったまち・宇部に返したい。</p>
+            <p>今度は私が、これまで受け取ってきたものを、育ったまちに返したい。</p>
             <p>
-              宇部に暮らすことも、外に出ることも、再び戻ってくることも、自分の意思で選べること。そして、どこに暮らしていても、自分の可能性を諦めなくていいこと。
+              このまちで暮らすことも、外に出ることも、再び戻ってくることも、自分の意思で選べること。そして、どこに暮らしていても、自分の可能性を諦めなくていいこと。
             </p>
             <p>そんな環境を、皆さんと一緒につくっていきたいと思っています。</p>
+            <p>このまちの未来のために、全力で走り続けます！</p>
           </Block>
 
           <div className="greeting__divider" />
@@ -52,7 +53,7 @@ export default function Greeting({
 
           <Block>
             <div>
-              <img src="/images/more-challenge.png" alt="誰もが挑戦できる宇部へ。" loading="lazy" />
+              <img src="/images/more-challenge.png" alt="誰もが挑戦できるまちへ。" loading="lazy" />
             </div>
           </Block>
 

@@ -15,17 +15,17 @@ export default function Hero() {
     <section className="home-hero" id="top" aria-label="ファーストビュー">
       <div className="container home-hero__inner">
         <div className="home-hero__text">
-          <p className="label">挑戦できる宇部</p>
+          <p className="label">挑戦できるまち</p>
           <p className="home-hero__catch">
-            誰もが挑戦できる宇部へ。
-            <span>「やってみたい」を、諦めなくていいまち。</span>
+            誰もが挑戦できるまちへ。
+            <span>「やってみたい」を、諦めなくていい。</span>
           </p>
           <h1 className="home-hero__name">
             さとうしょうこ
             <span lang="en">Shoko Sato</span>
           </h1>
           <p className="home-hero__desc">
-            宇部で暮らす一人ひとりが、自分らしく学び、働き、子育てし、挑戦できるまちへ。
+            自分らしく学び、働き、子育てできる毎日へ。
           </p>
 
           <div className="home-hero__actions">
