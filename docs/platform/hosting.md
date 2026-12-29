@@ -14,6 +14,7 @@
 
 - 公開サイトは今の Vite ビルドをそのまま Vercel で配信する。サーバー側の処理は、同じリポジトリの `api/` ディレクトリに置く **Vercel Functions（Node.js、東京リージョン `hnd1`）** で実装する。
 - 環境を3つに分ける。**ローカル（Supabase CLI）／プレビュー（Vercel Preview → Supabase staging）／本番（Vercel Production → Supabase prod）**。
+  - **2026-12-29 更新:** staging は使っていなかったため削除した。現在のプレビューは DB に接続せず、表示の確認だけに使う。作り直す手順は operations.md（Git 管理外の手元の手順書）§2 を参照。以下の staging についての記述は、作り直したときの構成を示す。
 - 既存のハッシュ URL（`#/policy/education` など）は、**ページを開いたときにブラウザ側で新しいパス形式の URL（`/policy/education`）に置き換える**。古いリンクも引き続き使える。
 - 移行作業は2段階に分ける。
   1. **M-1:** 両方のホスティングで同じように動く設定だけを追加する（このブランチで実施済み）。
@@ -78,21 +79,21 @@ secret key（RLS を無視できる鍵）は、投稿受付の関数だけで使
 | 環境 | フロント | API | DB・認証 | Turnstile | 見られる人 |
 |---|---|---|---|---|---|
 | ローカル | `vite`（`/api` は `vercel dev` またはプロキシ） | `vercel dev` | **Supabase CLI のローカル環境**（Docker） | テスト用キー | 開発者 |
-| プレビュー | ブランチ・PR ごとの Vercel Preview | 同じ | **Supabase `shoko-staging`**（ダミーデータのみ） | テスト用キー | Vercel の認証をかけ、関係者だけ |
+| プレビュー | ブランチ・PR ごとの Vercel Preview | 同じ | **接続なし**（必要なときだけ `shoko-staging` を作る。ダミーデータのみ） | テスト用キー | Vercel の認証をかけ、関係者だけ |
 | 本番 | `main` → shoko.dev | 同じ | **Supabase `shoko-prod`** | 本番用キー | 一般公開 |
 
 - **本番の秘密鍵は、Vercel の Production 環境にだけ登録する**。プレビュー環境から本番 DB に接続することはできない構成にする。
 - **staging には本物の投稿をコピーしない**（個人情報をコピーしないため。テストデータは `supabase/seed.sql` で用意する）。
-- DB の変更（マイグレーション）は `supabase/migrations/` で管理する。staging へは PR のマージ時に適用し、**prod へは確認のうえ手動で適用する**（MVP の間）。
+- DB の変更（マイグレーション）は `supabase/migrations/` で管理する。マージ前にローカルで `npx supabase db reset` と `npm run db:test` を実行し（staging があれば staging にも適用し）、**prod へは確認のうえ手動で適用する**（MVP の間）。
 
 ### 環境変数
 
 | 変数 | 公開してよいか | Development | Preview | Production |
 |---|---|---|---|---|
-| `VITE_SUPABASE_URL` | 公開（ブラウザ用のコードに含まれる） | local | staging | prod |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | 公開 | local | staging | prod |
+| `VITE_SUPABASE_URL` | 公開（ブラウザ用のコードに含まれる） | local | staging（なければ未登録） | prod |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | 公開 | local | staging（なければ未登録） | prod |
 | `VITE_TURNSTILE_SITE_KEY` | 公開 | テスト用 | テスト用 | 本番用 |
-| `SUPABASE_SECRET_KEY` | **秘密**（Sensitive に設定） | local | staging | prod |
+| `SUPABASE_SECRET_KEY` | **秘密**（Sensitive に設定） | local | staging（なければ未登録） | prod |
 | `TURNSTILE_SECRET_KEY` | **秘密** | テスト用 | テスト用 | 本番用 |
 | `IP_HASH_SALT` | **秘密** | 任意の値 | 環境ごとに別の値 | 環境ごとに別の値 |
 | `RESEND_API_KEY`（D） | **秘密** | — | テスト用 | 本番用 |
@@ -183,6 +184,6 @@ GitHub Pages 用のワークフロー（`deploy.yml`）と `public/CNAME` は、
 ## 8. 決めていただきたいこと
 
 1. Vercel のプラン（Pro を推奨。Hobby を使う場合は規約を確認する）と、チームの名前
-2. Supabase の組織の分け方（prod は Pro、staging は別の Free 組織にする案）
+2. Supabase の組織の分け方（prod は Pro。staging は現在なし。作り直すときは別の Free 組織にする案）
 3. DNS の管理画面がどこにあるか（Squarespace か Google Cloud DNS か）と、DNS を切り替える日時
 4. `www.shoko.dev` と `shoko.dev` のどちらを正式な URL にするか（推奨: `shoko.dev` にして、`www` からはリダイレクトする）

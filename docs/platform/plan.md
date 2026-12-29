@@ -136,7 +136,7 @@ docs/research/          … 政策調査レポート（作業中の資料）
 
 [メール（フェーズD）] Vercel Function → Resend（shoko.dev に SPF/DKIM/DMARC を設定）
 
-環境: ローカル（Supabase CLI）／ Preview（Vercel Preview → Supabase staging）／ Production（shoko.dev → Supabase prod）
+環境: ローカル（Supabase CLI）／ Preview（Vercel Preview。DB は必要なときだけ staging を作る）／ Production（shoko.dev → Supabase prod）
 ```
 
 | 用途 | 採用するもの | 理由 |
